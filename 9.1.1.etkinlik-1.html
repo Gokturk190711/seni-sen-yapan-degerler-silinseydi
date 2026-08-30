@@ -1,0 +1,9395 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Seni Sen Yapan Değerler Silinseydi | Tarih Öğretmeni: Oğuz GÖK</title>
+
+<style>
+
+/* =========================================================
+   T.O.M. • TARİH ETKİNLİK KILAVUZU
+   SENİ SEN YAPAN DEĞERLER SİLİNSEYDİ
+   HAFIZA • KİMLİK • GEÇMİŞ • ORTAK HAFIZA
+   ========================================================= */
+
+:root {
+
+    --bg:
+        #05070b;
+
+    --bg-soft:
+        #090d13;
+
+    --panel:
+        #0d131b;
+
+    --panel-2:
+        #111923;
+
+    --panel-3:
+        #151e29;
+
+    --text:
+        #f4f1e9;
+
+    --text-soft:
+        #c0c7ce;
+
+    --muted:
+        #7f8a94;
+
+    --muted-2:
+        #66717a;
+
+    --gold:
+        #d6b36a;
+
+    --gold-light:
+        #efd59a;
+
+    --cyan:
+        #74c9d3;
+
+    --cyan-light:
+        #a5dde3;
+
+    --violet:
+        #aa98d5;
+
+    --violet-light:
+        #cbbfe9;
+
+    --green:
+        #85c6a3;
+
+    --green-light:
+        #b2dcc5;
+
+    --rose:
+        #c989a1;
+
+    --red:
+        #c87c78;
+
+    --border:
+        rgba(255,255,255,.075);
+
+    --border-soft:
+        rgba(255,255,255,.055);
+
+    --shadow:
+        0 26px 75px rgba(0,0,0,.25);
+
+    --shadow-soft:
+        0 15px 40px rgba(0,0,0,.18);
+
+    --radius:
+        20px;
+
+    --page-width:
+        1220px;
+
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+
+    margin:
+        0;
+
+    padding:
+        0;
+
+    box-sizing:
+        border-box;
+
+}
+
+
+html {
+
+    scroll-behavior:
+        smooth;
+
+    background:
+        var(--bg);
+
+}
+
+
+body {
+
+    min-height:
+        100vh;
+
+    overflow-x:
+        hidden;
+
+    color:
+        var(--text);
+
+    line-height:
+        1.7;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+
+        radial-gradient(
+            circle at 11% 4%,
+            rgba(116,201,211,.055),
+            transparent 29%
+        ),
+
+        radial-gradient(
+            circle at 92% 11%,
+            rgba(170,152,213,.05),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 55% 100%,
+            rgba(214,179,106,.022),
+            transparent 34%
+        ),
+
+        linear-gradient(
+            180deg,
+            #080c12 0%,
+            #05070b 52%,
+            #070a0f 100%
+        );
+
+}
+
+
+body::before {
+
+    content:
+        "";
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    z-index:
+        -10;
+
+    pointer-events:
+        none;
+
+    opacity:
+        .14;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,.014) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.014) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        54px 54px;
+
+    animation:
+        tomGridMove 26s linear infinite;
+
+}
+
+
+body::after {
+
+    content:
+        "";
+
+    position:
+        fixed;
+
+    z-index:
+        -9;
+
+    width:
+        520px;
+
+    height:
+        520px;
+
+    right:
+        -340px;
+
+    top:
+        25%;
+
+    border:
+        1px solid rgba(116,201,211,.04);
+
+    border-radius:
+        50%;
+
+    pointer-events:
+        none;
+
+    animation:
+        bgOrb 14s ease-in-out infinite alternate;
+
+}
+
+
+button,
+a {
+
+    font:
+        inherit;
+
+}
+
+
+button {
+
+    color:
+        inherit;
+
+}
+
+
+a {
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+}
+
+
+a:focus-visible,
+button:focus-visible {
+
+    outline:
+        3px solid rgba(116,201,211,.40);
+
+    outline-offset:
+        4px;
+
+}
+
+
+/* =========================================================
+   ÜST BAR
+   ========================================================= */
+
+.topbar {
+
+    position:
+        sticky;
+
+    top:
+        0;
+
+    z-index:
+        100;
+
+    min-height:
+        72px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        22px;
+
+    padding:
+        12px max(28px, calc((100vw - var(--page-width)) / 2));
+
+    border-bottom:
+        1px solid rgba(255,255,255,.065);
+
+    background:
+        rgba(5,7,11,.78);
+
+    backdrop-filter:
+        blur(20px);
+
+    -webkit-backdrop-filter:
+        blur(20px);
+
+}
+
+
+.brand {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    min-width:
+        0;
+
+    color:
+        #e8e4db;
+
+    font-size:
+        14px;
+
+    font-weight:
+        760;
+
+    letter-spacing:
+        -.1px;
+
+}
+
+
+.brand-icon {
+
+    position:
+        relative;
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    flex:
+        0 0 auto;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(214,179,106,.24);
+
+    border-radius:
+        13px;
+
+    color:
+        #171208;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold),
+            var(--gold-light)
+        );
+
+    box-shadow:
+        0 9px 25px rgba(214,179,106,.12);
+
+    font-size:
+        18px;
+
+}
+
+
+.brand-icon::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    inset:
+        -15px;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 35%,
+            rgba(255,255,255,.35) 50%,
+            transparent 65%
+        );
+
+    transform:
+        translateX(-100%);
+
+    animation:
+        brandShine 6s ease-in-out infinite;
+
+}
+
+
+.top-actions {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    flex-wrap:
+        wrap;
+
+    justify-content:
+        flex-end;
+
+    gap:
+        8px;
+
+}
+
+
+.top-btn {
+
+    min-height:
+        40px;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        7px;
+
+    padding:
+        8px 13px;
+
+    border:
+        1px solid rgba(255,255,255,.075);
+
+    border-radius:
+        11px;
+
+    color:
+        #aeb7bf;
+
+    background:
+        rgba(255,255,255,.025);
+
+    cursor:
+        pointer;
+
+    text-decoration:
+        none;
+
+    font-size:
+        12px;
+
+    font-weight:
+        700;
+
+    transition:
+        transform .2s ease,
+        color .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+
+}
+
+
+.top-btn:hover {
+
+    transform:
+        translateY(-2px);
+
+    color:
+        #fff;
+
+    border-color:
+        rgba(116,201,211,.22);
+
+    background:
+        rgba(116,201,211,.045);
+
+}
+
+
+.top-btn.primary {
+
+    color:
+        #171208;
+
+    border-color:
+        rgba(214,179,106,.30);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold),
+            var(--gold-light)
+        );
+
+}
+
+
+.top-btn.primary:hover {
+
+    color:
+        #0a0703;
+
+    border-color:
+        rgba(239,213,154,.55);
+
+    background:
+        linear-gradient(
+            135deg,
+            #dfbd76,
+            #f4dda8
+        );
+
+}
+
+
+/* =========================================================
+   ANA KONTEYNER
+   ========================================================= */
+
+.container {
+
+    width:
+        min(
+            var(--page-width),
+            calc(100% - 44px)
+        );
+
+    margin:
+        0 auto;
+
+    padding:
+        29px 0 66px;
+
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+
+    position:
+        relative;
+
+    min-height:
+        470px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        minmax(0,1fr)
+        340px;
+
+    align-items:
+        center;
+
+    gap:
+        48px;
+
+    overflow:
+        hidden;
+
+    padding:
+        48px 52px;
+
+    margin-bottom:
+        22px;
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    border-radius:
+        30px;
+
+    background:
+
+        radial-gradient(
+            circle at 84% 45%,
+            rgba(116,201,211,.09),
+            transparent 29%
+        ),
+
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(170,152,213,.07),
+            transparent 27%
+        ),
+
+        linear-gradient(
+            135deg,
+            #101720,
+            #090d13
+        );
+
+    box-shadow:
+        var(--shadow);
+
+    animation:
+        heroIn .6s ease both;
+
+}
+
+
+.hero::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    inset:
+        -70px;
+
+    opacity:
+        .24;
+
+    pointer-events:
+        none;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,.017) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.017) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        58px 58px;
+
+    animation:
+        heroGridMove 20s linear infinite;
+
+}
+
+
+.hero::after {
+
+    content:
+        "HAFIZA";
+
+    position:
+        absolute;
+
+    right:
+        22px;
+
+    bottom:
+        -20px;
+
+    pointer-events:
+        none;
+
+    color:
+        rgba(255,255,255,.018);
+
+    font-size:
+        99px;
+
+    font-weight:
+        950;
+
+    line-height:
+        1;
+
+    letter-spacing:
+        -7px;
+
+}
+
+
+.hero-copy {
+
+    position:
+        relative;
+
+    z-index:
+        3;
+
+    min-width:
+        0;
+
+}
+
+
+.hero-tag {
+
+    position:
+        relative;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        8px;
+
+    margin-bottom:
+        16px;
+
+    padding:
+        7px 11px;
+
+    border:
+        1px solid rgba(116,201,211,.18);
+
+    border-radius:
+        999px;
+
+    color:
+        var(--cyan-light);
+
+    background:
+        rgba(116,201,211,.045);
+
+    font-size:
+        9px;
+
+    font-weight:
+        850;
+
+    letter-spacing:
+        1.2px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.hero-tag::before {
+
+    content:
+        "";
+
+    width:
+        6px;
+
+    height:
+        6px;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--cyan);
+
+    box-shadow:
+        0 0 11px rgba(116,201,211,.55);
+
+}
+
+
+.hero h1 {
+
+    position:
+        relative;
+
+    max-width:
+        760px;
+
+    margin-bottom:
+        15px;
+
+    color:
+        #f5f1e9;
+
+    font-size:
+        clamp(36px,4.4vw,56px);
+
+    line-height:
+        1.05;
+
+    letter-spacing:
+        -2px;
+
+}
+
+
+.hero h1 span {
+
+    display:
+        block;
+
+    margin-top:
+        2px;
+
+    color:
+        var(--cyan-light);
+
+}
+
+
+.hero-description {
+
+    position:
+        relative;
+
+    max-width:
+        700px;
+
+    color:
+        #98a2ab;
+
+    font-size:
+        15px;
+
+    line-height:
+        1.76;
+
+}
+
+
+/* =========================================================
+   HERO HAFIZA GÖRSELİ
+   ========================================================= */
+
+.memory-visual {
+
+    position:
+        relative;
+
+    z-index:
+        3;
+
+    justify-self:
+        end;
+
+    width:
+        310px;
+
+    height:
+        310px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+}
+
+
+.memory-orbit {
+
+    position:
+        absolute;
+
+    border-radius:
+        50%;
+
+}
+
+
+.memory-orbit.outer {
+
+    inset:
+        0;
+
+    border:
+        1px solid rgba(116,201,211,.15);
+
+    animation:
+        orbitClockwise 22s linear infinite;
+
+}
+
+
+.memory-orbit.outer::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    top:
+        -4px;
+
+    width:
+        8px;
+
+    height:
+        8px;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--cyan);
+
+    box-shadow:
+        0 0 14px rgba(116,201,211,.55);
+
+}
+
+
+.memory-orbit.middle {
+
+    inset:
+        26px;
+
+    border:
+        1px dashed rgba(214,179,106,.19);
+
+    animation:
+        orbitCounter 17s linear infinite;
+
+}
+
+
+.memory-orbit.middle::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    right:
+        7px;
+
+    top:
+        50%;
+
+    width:
+        7px;
+
+    height:
+        7px;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--gold);
+
+    box-shadow:
+        0 0 12px rgba(214,179,106,.5);
+
+}
+
+
+.memory-orbit.inner {
+
+    inset:
+        56px;
+
+    border:
+        1px solid rgba(170,152,213,.10);
+
+    animation:
+        orbitPulse 4.8s ease-in-out infinite;
+
+}
+
+
+.memory-axis {
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    top:
+        11%;
+
+    bottom:
+        11%;
+
+    width:
+        1px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(116,201,211,.15),
+            transparent
+        );
+
+}
+
+
+.memory-axis.horizontal {
+
+    left:
+        11%;
+
+    right:
+        11%;
+
+    top:
+        50%;
+
+    bottom:
+        auto;
+
+    width:
+        auto;
+
+    height:
+        1px;
+
+}
+
+
+.memory-core {
+
+    position:
+        relative;
+
+    z-index:
+        5;
+
+    width:
+        140px;
+
+    height:
+        140px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(165,221,227,.20);
+
+    border-radius:
+        39px;
+
+    color:
+        var(--cyan-light);
+
+    background:
+
+        radial-gradient(
+            circle at 35% 25%,
+            rgba(255,255,255,.08),
+            transparent 28%
+        ),
+
+        linear-gradient(
+            145deg,
+            rgba(116,201,211,.075),
+            rgba(170,152,213,.04)
+        ),
+
+        #101720;
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.24);
+
+    animation:
+        coreFloat 4.7s ease-in-out infinite;
+
+}
+
+
+.memory-core svg {
+
+    width:
+        72px;
+
+    height:
+        72px;
+
+    fill:
+        none;
+
+    stroke:
+        currentColor;
+
+    stroke-width:
+        1.2;
+
+    stroke-linecap:
+        round;
+
+    stroke-linejoin:
+        round;
+
+}
+
+
+.memory-node {
+
+    position:
+        absolute;
+
+    z-index:
+        8;
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    border-radius:
+        12px;
+
+    background:
+        rgba(13,20,28,.95);
+
+    box-shadow:
+        0 10px 24px rgba(0,0,0,.18);
+
+}
+
+
+.memory-node svg {
+
+    width:
+        19px;
+
+    height:
+        19px;
+
+    fill:
+        none;
+
+    stroke:
+        currentColor;
+
+    stroke-width:
+        1.55;
+
+    stroke-linecap:
+        round;
+
+    stroke-linejoin:
+        round;
+
+}
+
+
+.memory-node.photo {
+
+    top:
+        18px;
+
+    left:
+        45px;
+
+    color:
+        var(--gold-light);
+
+    animation:
+        nodeFloatA 4.3s ease-in-out infinite;
+
+}
+
+
+.memory-node.archive {
+
+    right:
+        4px;
+
+    top:
+        109px;
+
+    color:
+        var(--violet-light);
+
+    animation:
+        nodeFloatB 4.9s ease-in-out infinite;
+
+}
+
+
+.memory-node.people {
+
+    left:
+        76px;
+
+    bottom:
+        20px;
+
+    color:
+        var(--green-light);
+
+    animation:
+        nodeFloatC 5.2s ease-in-out infinite;
+
+}
+
+
+.memory-caption {
+
+    position:
+        absolute;
+
+    z-index:
+        9;
+
+    bottom:
+        34px;
+
+    padding:
+        5px 10px;
+
+    border:
+        1px solid rgba(255,255,255,.06);
+
+    border-radius:
+        999px;
+
+    color:
+        #818c95;
+
+    background:
+        #0c1219;
+
+    font-size:
+        8px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        1.15px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+/* =========================================================
+   KAZANIM
+   ========================================================= */
+
+.objective {
+
+    position:
+        relative;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        56px
+        minmax(0,1fr);
+
+    gap:
+        16px;
+
+    align-items:
+        center;
+
+    margin-bottom:
+        28px;
+
+    padding:
+        17px 19px;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(116,201,211,.13);
+
+    border-radius:
+        17px;
+
+    background:
+
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(170,152,213,.05),
+            transparent 34%
+        ),
+
+        linear-gradient(
+            135deg,
+            rgba(116,201,211,.045),
+            rgba(255,255,255,.014)
+        );
+
+    animation:
+        fadeUp .55s .08s ease both;
+
+}
+
+
+.objective::after {
+
+    content:
+        "TAR.9.1.1";
+
+    position:
+        absolute;
+
+    right:
+        18px;
+
+    bottom:
+        -11px;
+
+    color:
+        rgba(255,255,255,.025);
+
+    font-size:
+        38px;
+
+    font-weight:
+        900;
+
+    letter-spacing:
+        -2px;
+
+    pointer-events:
+        none;
+
+}
+
+
+.objective-icon {
+
+    width:
+        49px;
+
+    height:
+        49px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(116,201,211,.16);
+
+    border-radius:
+        13px;
+
+    color:
+        var(--cyan-light);
+
+    background:
+        rgba(116,201,211,.05);
+
+    font-size:
+        20px;
+
+}
+
+
+.objective-label {
+
+    margin-bottom:
+        2px;
+
+    color:
+        var(--cyan-light);
+
+    font-size:
+        9px;
+
+    font-weight:
+        850;
+
+    letter-spacing:
+        1.15px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.objective-text {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    color:
+        #aeb7bf;
+
+    font-size:
+        13px;
+
+}
+
+
+.objective-text strong {
+
+    margin-right:
+        5px;
+
+    color:
+        var(--gold-light);
+
+}
+
+
+/* =========================================================
+   KAPAK GÖRSELİ
+   ========================================================= */
+
+.cover-section {
+
+    margin-bottom:
+        46px;
+
+    animation:
+        fadeUp .55s .12s ease both;
+
+}
+
+
+.section-mini-title {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        8px;
+
+    margin-bottom:
+        12px;
+
+    color:
+        #7f8a94;
+
+    font-size:
+        11px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        .5px;
+
+}
+
+
+.section-mini-title::before {
+
+    content:
+        "";
+
+    width:
+        24px;
+
+    height:
+        1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            var(--gold)
+        );
+
+}
+
+
+.cover {
+
+    position:
+        relative;
+
+    width:
+        100%;
+
+    height:
+        420px;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    border-radius:
+        24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #121a24,
+            #090d13
+        );
+
+    cursor:
+        zoom-in;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.cover::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    z-index:
+        2;
+
+    pointer-events:
+        none;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(5,7,11,.18),
+            transparent 40%
+        ),
+
+        linear-gradient(
+            180deg,
+            transparent 45%,
+            rgba(5,7,11,.92)
+        );
+
+}
+
+
+.cover::after {
+
+    content:
+        "Görseli büyüt  ↗";
+
+    position:
+        absolute;
+
+    z-index:
+        5;
+
+    right:
+        18px;
+
+    top:
+        18px;
+
+    padding:
+        7px 11px;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius:
+        999px;
+
+    color:
+        #d9dfe4;
+
+    background:
+        rgba(5,7,11,.58);
+
+    backdrop-filter:
+        blur(12px);
+
+    font-size:
+        9px;
+
+    font-weight:
+        750;
+
+    letter-spacing:
+        .4px;
+
+    opacity:
+        .75;
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease;
+
+}
+
+
+.cover:hover::after {
+
+    opacity:
+        1;
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.cover img {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    display:
+        block;
+
+    object-fit:
+        cover;
+
+    transition:
+        transform .65s ease,
+        filter .45s ease;
+
+}
+
+
+.cover:hover img {
+
+    transform:
+        scale(1.035);
+
+    filter:
+        brightness(.78)
+        saturate(.92);
+
+}
+
+
+.cover-overlay {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    z-index:
+        4;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    justify-content:
+        flex-end;
+
+    padding:
+        30px;
+
+    pointer-events:
+        none;
+
+}
+
+
+.cover-overlay-title {
+
+    max-width:
+        700px;
+
+    margin-bottom:
+        4px;
+
+    color:
+        #f4f1e9;
+
+    font-size:
+        21px;
+
+    font-weight:
+        780;
+
+    letter-spacing:
+        -.45px;
+
+}
+
+
+.cover-overlay-text {
+
+    color:
+        #aeb7bf;
+
+    font-size:
+        12px;
+
+}
+
+
+.cover-placeholder {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    z-index:
+        3;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    flex-direction:
+        column;
+
+    gap:
+        9px;
+
+    padding:
+        30px;
+
+    color:
+        #7f8a94;
+
+    text-align:
+        center;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(116,201,211,.04),
+            transparent 28%
+        ),
+
+        #0d131b;
+
+}
+
+
+.cover-placeholder-icon {
+
+    width:
+        62px;
+
+    height:
+        62px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(116,201,211,.13);
+
+    border-radius:
+        18px;
+
+    background:
+        rgba(116,201,211,.035);
+
+    font-size:
+        29px;
+
+    opacity:
+        .9;
+
+}
+
+
+/* =========================================================
+   ETKİNLİK AKIŞ BAŞLIĞI
+   ========================================================= */
+
+.content-header {
+
+    position:
+        relative;
+
+    max-width:
+        800px;
+
+    margin-bottom:
+        22px;
+
+    padding-left:
+        43px;
+
+}
+
+
+.content-header::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        0;
+
+    top:
+        17px;
+
+    width:
+        31px;
+
+    height:
+        1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            var(--gold)
+        );
+
+}
+
+
+.content-header h2 {
+
+    margin-bottom:
+        4px;
+
+    color:
+        #f1eee7;
+
+    font-size:
+        clamp(26px,3vw,36px);
+
+    line-height:
+        1.15;
+
+    letter-spacing:
+        -1px;
+
+}
+
+
+.content-header p {
+
+    color:
+        #7f8a94;
+
+    font-size:
+        12px;
+
+}
+
+
+/* =========================================================
+   ACCORDION / ETKİNLİK AŞAMALARI
+   ========================================================= */
+
+.activity {
+
+    --accent:
+        var(--cyan);
+
+    --accent-rgb:
+        116,201,211;
+
+    position:
+        relative;
+
+    margin-bottom:
+        14px;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(255,255,255,.07);
+
+    border-radius:
+        20px;
+
+    background:
+
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(var(--accent-rgb),.045),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            145deg,
+            rgba(17,25,35,.96),
+            rgba(10,15,21,.97)
+        );
+
+    box-shadow:
+        0 11px 32px rgba(0,0,0,.10);
+
+    animation:
+        activityIn .55s ease both;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+
+}
+
+
+.activity:nth-of-type(2) {
+
+    --accent:
+        var(--gold);
+
+    --accent-rgb:
+        214,179,106;
+
+}
+
+
+.activity:nth-of-type(3) {
+
+    --accent:
+        var(--violet);
+
+    --accent-rgb:
+        170,152,213;
+
+}
+
+
+.activity:nth-of-type(4) {
+
+    --accent:
+        var(--green);
+
+    --accent-rgb:
+        133,198,163;
+
+}
+
+
+.activity:nth-of-type(1) {
+
+    animation-delay:
+        .04s;
+
+}
+
+
+.activity:nth-of-type(2) {
+
+    animation-delay:
+        .10s;
+
+}
+
+
+.activity:nth-of-type(3) {
+
+    animation-delay:
+        .16s;
+
+}
+
+
+.activity:nth-of-type(4) {
+
+    animation-delay:
+        .22s;
+
+}
+
+
+.activity::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        0;
+
+    top:
+        20px;
+
+    bottom:
+        20px;
+
+    width:
+        2px;
+
+    border-radius:
+        999px;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent,
+            rgba(var(--accent-rgb),.8),
+            transparent
+        );
+
+    opacity:
+        .5;
+
+}
+
+
+.activity:hover {
+
+    transform:
+        translateY(-2px);
+
+    border-color:
+        rgba(var(--accent-rgb),.18);
+
+}
+
+
+.activity.open {
+
+    border-color:
+        rgba(var(--accent-rgb),.26);
+
+    box-shadow:
+        0 20px 48px rgba(0,0,0,.17);
+
+}
+
+
+.activity-header {
+
+    position:
+        relative;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        54px
+        minmax(0,1fr);
+
+    gap:
+        15px;
+
+    align-items:
+        center;
+
+    min-height:
+        88px;
+
+    padding:
+        17px 58px 17px 21px;
+
+    cursor:
+        pointer;
+
+    user-select:
+        none;
+
+    transition:
+        background .25s ease;
+
+}
+
+
+.activity-header:hover {
+
+    background:
+        rgba(var(--accent-rgb),.025);
+
+}
+
+
+.activity-number {
+
+    width:
+        50px;
+
+    height:
+        50px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(var(--accent-rgb),.17);
+
+    border-radius:
+        15px;
+
+    color:
+        var(--accent);
+
+    background:
+        rgba(var(--accent-rgb),.045);
+
+    font-size:
+        15px;
+
+    font-weight:
+        850;
+
+    letter-spacing:
+        .4px;
+
+    transition:
+        transform .25s ease,
+        background .25s ease;
+
+}
+
+
+.activity.open .activity-number {
+
+    transform:
+        translateY(-1px);
+
+    background:
+        rgba(var(--accent-rgb),.09);
+
+}
+
+
+.activity-title {
+
+    margin-bottom:
+        3px;
+
+    color:
+        #f1eee7;
+
+    font-size:
+        17px;
+
+    line-height:
+        1.35;
+
+    letter-spacing:
+        -.25px;
+
+}
+
+
+.activity-subtitle {
+
+    color:
+        #78838d;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.5;
+
+}
+
+
+.activity-header::after {
+
+    content:
+        "⌄";
+
+    position:
+        absolute;
+
+    right:
+        19px;
+
+    top:
+        50%;
+
+    width:
+        34px;
+
+    height:
+        34px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    transform:
+        translateY(-50%);
+
+    border:
+        1px solid rgba(var(--accent-rgb),.11);
+
+    border-radius:
+        50%;
+
+    color:
+        var(--accent);
+
+    background:
+        rgba(var(--accent-rgb),.025);
+
+    font-size:
+        18px;
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        color .3s ease;
+
+}
+
+
+.activity.open .activity-header::after {
+
+    transform:
+        translateY(-50%)
+        rotate(180deg);
+
+    background:
+        rgba(var(--accent-rgb),.08);
+
+}
+
+
+.activity-body {
+
+    max-height:
+        0;
+
+    overflow:
+        hidden;
+
+    padding:
+        0 28px;
+
+    opacity:
+        0;
+
+    border-top:
+        1px solid transparent;
+
+    transition:
+        max-height .6s ease,
+        opacity .32s ease,
+        padding .38s ease,
+        border-color .35s ease;
+
+}
+
+
+.activity.open .activity-body {
+
+    max-height:
+        5200px;
+
+    padding:
+        23px 28px 28px;
+
+    opacity:
+        1;
+
+    border-top-color:
+        rgba(255,255,255,.055);
+
+}
+
+
+.activity-body p {
+
+    margin-bottom:
+        17px;
+
+    color:
+        #c1c8ce;
+
+    font-size:
+        13.5px;
+
+    line-height:
+        1.75;
+
+}
+
+
+.activity-body p:last-child {
+
+    margin-bottom:
+        0;
+
+}
+
+
+/* =========================================================
+   AŞAMA ETİKETİ
+   ========================================================= */
+
+.step-label {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+    margin:
+        0 0 15px;
+
+    padding:
+        6px 10px;
+
+    border:
+        1px solid rgba(var(--accent-rgb),.15);
+
+    border-radius:
+        999px;
+
+    color:
+        var(--accent);
+
+    background:
+        rgba(var(--accent-rgb),.045);
+
+    font-size:
+        9px;
+
+    font-weight:
+        850;
+
+    letter-spacing:
+        .55px;
+
+}
+
+
+/* =========================================================
+   ÖĞRETMEN SORUSU
+   ========================================================= */
+
+.teacher-question {
+
+    position:
+        relative;
+
+    margin:
+        17px 0;
+
+    padding:
+        16px 18px 16px 45px;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(214,179,106,.14);
+
+    border-radius:
+        14px;
+
+    color:
+        #ead8ae;
+
+    background:
+
+        radial-gradient(
+            circle at 0% 50%,
+            rgba(214,179,106,.08),
+            transparent 31%
+        ),
+
+        linear-gradient(
+            135deg,
+            rgba(214,179,106,.055),
+            rgba(255,255,255,.012)
+        );
+
+    font-size:
+        13.5px;
+
+    font-weight:
+        650;
+
+    line-height:
+        1.7;
+
+}
+
+
+.teacher-question::before {
+
+    content:
+        "?";
+
+    position:
+        absolute;
+
+    left:
+        14px;
+
+    top:
+        50%;
+
+    width:
+        22px;
+
+    height:
+        22px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    transform:
+        translateY(-50%);
+
+    border:
+        1px solid rgba(214,179,106,.18);
+
+    border-radius:
+        7px;
+
+    color:
+        var(--gold-light);
+
+    background:
+        rgba(214,179,106,.07);
+
+    font-size:
+        12px;
+
+    font-weight:
+        900;
+
+}
+
+
+.teacher-question::after {
+
+    display:
+        none;
+
+}
+
+
+/* =========================================================
+   SENARYO
+   ========================================================= */
+
+.scenario {
+
+    position:
+        relative;
+
+    margin:
+        20px 0;
+
+    padding:
+        24px 27px 24px 31px;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(170,152,213,.18);
+
+    border-radius:
+        17px;
+
+    color:
+        #ded7ef;
+
+    background:
+
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(116,201,211,.055),
+            transparent 28%
+        ),
+
+        linear-gradient(
+            135deg,
+            rgba(170,152,213,.09),
+            rgba(116,201,211,.025)
+        );
+
+    font-size:
+        14px;
+
+    line-height:
+        1.9;
+
+}
+
+
+.scenario::before {
+
+    content:
+        "“";
+
+    position:
+        absolute;
+
+    left:
+        8px;
+
+    top:
+        -9px;
+
+    color:
+        var(--violet-light);
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        54px;
+
+    opacity:
+        .35;
+
+}
+
+
+.scenario::after {
+
+    content:
+        "HAFIZA";
+
+    position:
+        absolute;
+
+    right:
+        10px;
+
+    bottom:
+        -13px;
+
+    color:
+        rgba(255,255,255,.025);
+
+    font-size:
+        34px;
+
+    font-weight:
+        900;
+
+    letter-spacing:
+        -2px;
+
+}
+
+
+/* =========================================================
+   YÖNERGE
+   ========================================================= */
+
+.instruction {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        40px
+        minmax(0,1fr);
+
+    gap:
+        12px;
+
+    align-items:
+        flex-start;
+
+    margin:
+        18px 0;
+
+    padding:
+        15px 17px;
+
+    border:
+        1px solid rgba(116,201,211,.13);
+
+    border-radius:
+        13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(116,201,211,.055),
+            rgba(116,201,211,.015)
+        );
+
+}
+
+
+.instruction-icon {
+
+    width:
+        36px;
+
+    height:
+        36px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(116,201,211,.13);
+
+    border-radius:
+        10px;
+
+    background:
+        rgba(116,201,211,.04);
+
+    font-size:
+        16px;
+
+}
+
+
+.instruction-text {
+
+    color:
+        #b9dfe3;
+
+    font-size:
+        12.5px;
+
+    line-height:
+        1.7;
+
+}
+
+
+/* =========================================================
+   VURGU / ÖĞRETMEN NOTU
+   ========================================================= */
+
+.insight {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        40px
+        minmax(0,1fr);
+
+    gap:
+        12px;
+
+    align-items:
+        flex-start;
+
+    margin-top:
+        18px;
+
+    padding:
+        15px 17px;
+
+    border:
+        1px solid rgba(133,198,163,.13);
+
+    border-radius:
+        13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(133,198,163,.055),
+            rgba(133,198,163,.015)
+        );
+
+}
+
+
+.insight-icon {
+
+    width:
+        36px;
+
+    height:
+        36px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(133,198,163,.13);
+
+    border-radius:
+        10px;
+
+    background:
+        rgba(133,198,163,.04);
+
+    font-size:
+        16px;
+
+}
+
+
+.insight-text {
+
+    color:
+        #b6d7c3;
+
+    font-size:
+        12.5px;
+
+    line-height:
+        1.7;
+
+}
+
+
+/* =========================================================
+   POST-IT
+   ========================================================= */
+
+.postit-box {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        48px
+        minmax(0,1fr);
+
+    gap:
+        13px;
+
+    align-items:
+        center;
+
+    margin:
+        18px 0;
+
+    padding:
+        15px 17px;
+
+    border:
+        1px solid rgba(214,179,106,.14);
+
+    border-radius:
+        14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(214,179,106,.06),
+            rgba(214,179,106,.018)
+        );
+
+}
+
+
+.postit-icon {
+
+    width:
+        43px;
+
+    height:
+        43px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(214,179,106,.15);
+
+    border-radius:
+        11px;
+
+    background:
+        rgba(214,179,106,.055);
+
+    font-size:
+        20px;
+
+}
+
+
+.postit-text {
+
+    color:
+        #ead8ae;
+
+    font-size:
+        13px;
+
+    font-weight:
+        650;
+
+}
+
+
+/* =========================================================
+   KAPANIŞ CÜMLESİ
+   ========================================================= */
+
+.closing-sentence {
+
+    position:
+        relative;
+
+    margin:
+        20px 0;
+
+    padding:
+        22px 25px;
+
+    border:
+        1px solid rgba(116,201,211,.14);
+
+    border-radius:
+        16px;
+
+    color:
+        #d7ecee;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(170,152,213,.055),
+            transparent 45%
+        ),
+
+        linear-gradient(
+            135deg,
+            rgba(116,201,211,.07),
+            rgba(170,152,213,.03)
+        );
+
+    font-size:
+        14px;
+
+    font-weight:
+        650;
+
+    line-height:
+        1.85;
+
+    text-align:
+        center;
+
+}
+
+
+.closing-sentence::before,
+.closing-sentence::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    top:
+        50%;
+
+    width:
+        26px;
+
+    height:
+        1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--cyan)
+        );
+
+}
+
+
+.closing-sentence::before {
+
+    left:
+        12px;
+
+}
+
+
+.closing-sentence::after {
+
+    right:
+        12px;
+
+    transform:
+        rotate(180deg);
+
+}
+
+
+/* =========================================================
+   GÖRÜŞ BİLDİR
+   ========================================================= */
+
+.feedback-area {
+
+    position:
+        relative;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        24px;
+
+    margin-top:
+        38px;
+
+    padding:
+        23px 25px;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(214,179,106,.13);
+
+    border-radius:
+        18px;
+
+    background:
+
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(214,179,106,.07),
+            transparent 32%
+        ),
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.02),
+            rgba(170,152,213,.025)
+        );
+
+}
+
+
+.feedback-area::after {
+
+    content:
+        "T.O.M.";
+
+    position:
+        absolute;
+
+    right:
+        160px;
+
+    bottom:
+        -13px;
+
+    color:
+        rgba(255,255,255,.025);
+
+    font-size:
+        45px;
+
+    font-weight:
+        900;
+
+    letter-spacing:
+        -3px;
+
+    pointer-events:
+        none;
+
+}
+
+
+.feedback-area h3 {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    margin-bottom:
+        3px;
+
+    color:
+        #e9e5dd;
+
+    font-size:
+        15px;
+
+}
+
+
+.feedback-area p {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    color:
+        #7d8892;
+
+    font-size:
+        11.5px;
+
+}
+
+
+.feedback-btn {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    flex-shrink:
+        0;
+
+    min-height:
+        42px;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        7px;
+
+    padding:
+        9px 15px;
+
+    border:
+        1px solid rgba(214,179,106,.28);
+
+    border-radius:
+        11px;
+
+    color:
+        #171208;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold),
+            var(--gold-light)
+        );
+
+    text-decoration:
+        none;
+
+    font-size:
+        11px;
+
+    font-weight:
+        800;
+
+    transition:
+        transform .22s ease,
+        box-shadow .22s ease;
+
+}
+
+
+.feedback-btn:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(214,179,106,.12);
+
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+
+    margin-top:
+        52px;
+
+    padding:
+        24px 0 8px;
+
+    border-top:
+        1px solid rgba(255,255,255,.06);
+
+    text-align:
+        center;
+
+}
+
+
+.teacher-name {
+
+    color:
+        #aeb7be;
+
+    font-size:
+        12px;
+
+    font-weight:
+        650;
+
+}
+
+
+.teacher-name span {
+
+    color:
+        var(--gold-light);
+
+}
+
+
+.footer-small {
+
+    margin-top:
+        5px;
+
+    color:
+        #626d77;
+
+    font-size:
+        9.5px;
+
+}
+
+
+/* =========================================================
+   GÖRSEL MODAL
+   ========================================================= */
+
+.image-modal {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    z-index:
+        9999;
+
+    display:
+        none;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        34px;
+
+    background:
+        rgba(2,4,7,.94);
+
+    backdrop-filter:
+        blur(14px);
+
+    -webkit-backdrop-filter:
+        blur(14px);
+
+}
+
+
+.image-modal.active {
+
+    display:
+        flex;
+
+}
+
+
+.modal-content {
+
+    position:
+        relative;
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(255,255,255,.055);
+
+    border-radius:
+        20px;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(116,201,211,.03),
+            transparent 45%
+        );
+
+}
+
+
+#modalImage {
+
+    max-width:
+        90%;
+
+    max-height:
+        90%;
+
+    object-fit:
+        contain;
+
+    transform-origin:
+        center center;
+
+    transition:
+        transform .12s ease;
+
+    user-select:
+        none;
+
+    -webkit-user-drag:
+        none;
+
+    cursor:
+        grab;
+
+    touch-action:
+        none;
+
+    will-change:
+        transform;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.38);
+
+}
+
+
+#modalImage.dragging {
+
+    cursor:
+        grabbing;
+
+    transition:
+        none;
+
+}
+
+
+#modalImage:active {
+
+    cursor:
+        grabbing;
+
+}
+
+
+.modal-controls {
+
+    position:
+        absolute;
+
+    z-index:
+        5;
+
+    top:
+        18px;
+
+    right:
+        18px;
+
+    display:
+        flex;
+
+    gap:
+        7px;
+
+}
+
+
+.modal-btn {
+
+    width:
+        43px;
+
+    height:
+        43px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(255,255,255,.11);
+
+    border-radius:
+        11px;
+
+    color:
+        #eef1f3;
+
+    background:
+        rgba(13,19,27,.82);
+
+    backdrop-filter:
+        blur(10px);
+
+    cursor:
+        pointer;
+
+    font-size:
+        17px;
+
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+
+}
+
+
+.modal-btn:hover {
+
+    transform:
+        translateY(-2px);
+
+    border-color:
+        rgba(116,201,211,.26);
+
+    background:
+        rgba(116,201,211,.10);
+
+}
+
+
+.zoom-info {
+
+    position:
+        absolute;
+
+    z-index:
+        5;
+
+    left:
+        50%;
+
+    bottom:
+        18px;
+
+    transform:
+        translateX(-50%);
+
+    padding:
+        7px 12px;
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    border-radius:
+        999px;
+
+    color:
+        #b6bec5;
+
+    background:
+        rgba(13,19,27,.80);
+
+    backdrop-filter:
+        blur(10px);
+
+    font-size:
+        10px;
+
+}
+
+
+
+
+/* =========================================================
+   HERO • ETKİNLİK TANITIM SESİ
+   Dosya yolu:
+   sesler/etkinlik-tanitimi.mp3
+   ========================================================= */
+
+.hero-audio {
+
+    position:
+        relative;
+
+    z-index:
+        5;
+
+    max-width:
+        690px;
+
+    margin-top:
+        24px;
+
+    padding:
+        14px;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(116,201,211,.13);
+
+    border-radius:
+        17px;
+
+    background:
+
+        radial-gradient(
+            circle at 0% 50%,
+            rgba(116,201,211,.07),
+            transparent 34%
+        ),
+
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(214,179,106,.045),
+            transparent 30%
+        ),
+
+        rgba(255,255,255,.018);
+
+    box-shadow:
+        0 13px 32px rgba(0,0,0,.11);
+
+    backdrop-filter:
+        blur(8px);
+
+}
+
+
+.hero-audio::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        0;
+
+    top:
+        13px;
+
+    bottom:
+        13px;
+
+    width:
+        2px;
+
+    border-radius:
+        999px;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent,
+            var(--cyan),
+            var(--gold),
+            transparent
+        );
+
+    opacity:
+        .72;
+
+}
+
+
+.audio-topline {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        44px
+        minmax(0,1fr)
+        auto;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    margin-bottom:
+        12px;
+
+}
+
+
+.audio-symbol {
+
+    position:
+        relative;
+
+    width:
+        44px;
+
+    height:
+        44px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(116,201,211,.15);
+
+    border-radius:
+        13px;
+
+    color:
+        var(--cyan-light);
+
+    background:
+        rgba(116,201,211,.045);
+
+}
+
+
+.audio-symbol::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    inset:
+        6px;
+
+    border:
+        1px solid rgba(116,201,211,.09);
+
+    border-radius:
+        9px;
+
+    animation:
+        audioSymbolPulse 2.8s ease-in-out infinite;
+
+}
+
+
+.audio-symbol svg {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    width:
+        21px;
+
+    height:
+        21px;
+
+    fill:
+        none;
+
+    stroke:
+        currentColor;
+
+    stroke-width:
+        1.7;
+
+    stroke-linecap:
+        round;
+
+    stroke-linejoin:
+        round;
+
+}
+
+
+.audio-copy {
+
+    min-width:
+        0;
+
+}
+
+
+.audio-kicker {
+
+    margin-bottom:
+        1px;
+
+    color:
+        var(--cyan-light);
+
+    font-size:
+        8px;
+
+    font-weight:
+        850;
+
+    letter-spacing:
+        1.15px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.audio-title {
+
+    color:
+        #ece9e2;
+
+    font-size:
+        13px;
+
+    font-weight:
+        760;
+
+    line-height:
+        1.3;
+
+}
+
+
+.audio-status {
+
+    margin-top:
+        2px;
+
+    color:
+        #72808a;
+
+    font-size:
+        9px;
+
+    line-height:
+        1.4;
+
+}
+
+
+.audio-file-badge {
+
+    align-self:
+        start;
+
+    padding:
+        5px 8px;
+
+    border:
+        1px solid rgba(214,179,106,.11);
+
+    border-radius:
+        999px;
+
+    color:
+        #9f8d68;
+
+    background:
+        rgba(214,179,106,.025);
+
+    font-size:
+        7.5px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        .55px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.audio-controls {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        42px
+        minmax(0,1fr)
+        38px;
+
+    align-items:
+        center;
+
+    gap:
+        11px;
+
+}
+
+
+.audio-main-btn,
+.audio-mute-btn {
+
+    appearance:
+        none;
+
+    -webkit-appearance:
+        none;
+
+    border:
+        0;
+
+    cursor:
+        pointer;
+
+}
+
+
+.audio-main-btn {
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(214,179,106,.24);
+
+    border-radius:
+        50%;
+
+    color:
+        #171208;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold),
+            var(--gold-light)
+        );
+
+    box-shadow:
+        0 8px 22px rgba(214,179,106,.10);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.audio-main-btn:hover {
+
+    transform:
+        translateY(-2px)
+        scale(1.02);
+
+    box-shadow:
+        0 12px 27px rgba(214,179,106,.15);
+
+}
+
+
+.audio-main-btn svg {
+
+    width:
+        17px;
+
+    height:
+        17px;
+
+    fill:
+        currentColor;
+
+    stroke:
+        currentColor;
+
+    stroke-width:
+        1.3;
+
+    stroke-linecap:
+        round;
+
+    stroke-linejoin:
+        round;
+
+}
+
+
+.audio-track-area {
+
+    min-width:
+        0;
+
+}
+
+
+.audio-wave {
+
+    height:
+        22px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        3px;
+
+    margin-bottom:
+        4px;
+
+    overflow:
+        hidden;
+
+}
+
+
+.audio-wave span {
+
+    width:
+        2px;
+
+    flex:
+        0 0 2px;
+
+    border-radius:
+        999px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--cyan),
+            rgba(116,201,211,.24)
+        );
+
+    opacity:
+        .48;
+
+    transform-origin:
+        center;
+
+}
+
+
+.audio-wave span:nth-child(4n+1) { height: 7px; }
+.audio-wave span:nth-child(4n+2) { height: 15px; }
+.audio-wave span:nth-child(4n+3) { height: 10px; }
+.audio-wave span:nth-child(4n+4) { height: 18px; }
+
+
+.hero-audio.is-playing .audio-wave span {
+
+    opacity:
+        .88;
+
+    animation:
+        audioWaveDance 1s ease-in-out infinite alternate;
+
+}
+
+
+.hero-audio.is-playing .audio-wave span:nth-child(3n+1) {
+
+    animation-delay:
+        -.25s;
+
+}
+
+
+.hero-audio.is-playing .audio-wave span:nth-child(3n+2) {
+
+    animation-delay:
+        -.55s;
+
+}
+
+
+.hero-audio.is-playing .audio-wave span:nth-child(3n+3) {
+
+    animation-delay:
+        -.75s;
+
+}
+
+
+.audio-progress-row {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        minmax(0,1fr)
+        auto;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+}
+
+
+.audio-progress {
+
+    width:
+        100%;
+
+    height:
+        4px;
+
+    margin:
+        0;
+
+    border-radius:
+        999px;
+
+    outline:
+        none;
+
+    cursor:
+        pointer;
+
+    appearance:
+        none;
+
+    -webkit-appearance:
+        none;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan) 0%,
+            var(--cyan) var(--audio-progress, 0%),
+            rgba(255,255,255,.085) var(--audio-progress, 0%),
+            rgba(255,255,255,.085) 100%
+        );
+
+}
+
+
+.audio-progress::-webkit-slider-thumb {
+
+    width:
+        12px;
+
+    height:
+        12px;
+
+    appearance:
+        none;
+
+    -webkit-appearance:
+        none;
+
+    border:
+        2px solid #101720;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--cyan-light);
+
+    box-shadow:
+        0 0 0 2px rgba(116,201,211,.12);
+
+}
+
+
+.audio-progress::-moz-range-thumb {
+
+    width:
+        10px;
+
+    height:
+        10px;
+
+    border:
+        2px solid #101720;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--cyan-light);
+
+}
+
+
+.audio-time {
+
+    min-width:
+        72px;
+
+    color:
+        #7c8891;
+
+    font-size:
+        8px;
+
+    font-variant-numeric:
+        tabular-nums;
+
+    text-align:
+        right;
+
+    white-space:
+        nowrap;
+
+}
+
+
+.audio-mute-btn {
+
+    width:
+        38px;
+
+    height:
+        38px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(255,255,255,.07);
+
+    border-radius:
+        11px;
+
+    color:
+        #89949e;
+
+    background:
+        rgba(255,255,255,.025);
+
+    transition:
+        color .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+
+}
+
+
+.audio-mute-btn:hover {
+
+    color:
+        var(--cyan-light);
+
+    border-color:
+        rgba(116,201,211,.16);
+
+    background:
+        rgba(116,201,211,.04);
+
+}
+
+
+.audio-mute-btn svg {
+
+    width:
+        17px;
+
+    height:
+        17px;
+
+    fill:
+        none;
+
+    stroke:
+        currentColor;
+
+    stroke-width:
+        1.7;
+
+    stroke-linecap:
+        round;
+
+    stroke-linejoin:
+        round;
+
+}
+
+
+.audio-error {
+
+    display:
+        none;
+
+    margin-top:
+        9px;
+
+    padding:
+        8px 10px;
+
+    border:
+        1px solid rgba(200,124,120,.12);
+
+    border-radius:
+        10px;
+
+    color:
+        #bd9591;
+
+    background:
+        rgba(200,124,120,.035);
+
+    font-size:
+        8.5px;
+
+    line-height:
+        1.55;
+
+}
+
+
+.hero-audio.has-error .audio-error {
+
+    display:
+        block;
+
+}
+
+
+.hero-audio.has-error .audio-main-btn {
+
+    opacity:
+        .45;
+
+    cursor:
+        not-allowed;
+
+}
+
+
+@keyframes audioSymbolPulse {
+
+    0%,
+    100% {
+
+        transform:
+            scale(.92);
+
+        opacity:
+            .4;
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.06);
+
+        opacity:
+            .85;
+
+    }
+
+}
+
+
+@keyframes audioWaveDance {
+
+    from {
+
+        transform:
+            scaleY(.45);
+
+    }
+
+    to {
+
+        transform:
+            scaleY(1.08);
+
+    }
+
+}
+
+
+@media
+(max-width: 760px) {
+
+    .hero-audio {
+
+        max-width:
+            100%;
+
+    }
+
+}
+
+
+@media
+(max-width: 540px) {
+
+    .audio-topline {
+
+        grid-template-columns:
+            42px
+            minmax(0,1fr);
+
+    }
+
+
+    .audio-file-badge {
+
+        display:
+            none;
+
+    }
+
+
+    .audio-controls {
+
+        grid-template-columns:
+            40px
+            minmax(0,1fr)
+            36px;
+
+        gap:
+            8px;
+
+    }
+
+
+    .audio-main-btn {
+
+        width:
+            40px;
+
+        height:
+            40px;
+
+    }
+
+
+    .audio-time {
+
+        min-width:
+            60px;
+
+        font-size:
+            7.5px;
+
+    }
+
+}
+
+
+@media print {
+
+    .hero-audio {
+
+        display:
+            none !important;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   ANİMASYONLAR
+   ========================================================= */
+
+@keyframes tomGridMove {
+
+    from {
+
+        background-position:
+            0 0,
+            0 0;
+
+    }
+
+    to {
+
+        background-position:
+            54px 54px,
+            54px 54px;
+
+    }
+
+}
+
+
+@keyframes bgOrb {
+
+    from {
+
+        transform:
+            translate3d(0,0,0);
+
+    }
+
+    to {
+
+        transform:
+            translate3d(-38px,30px,0);
+
+    }
+
+}
+
+
+@keyframes brandShine {
+
+    0%,
+    65% {
+
+        transform:
+            translateX(-100%);
+
+    }
+
+    82%,
+    100% {
+
+        transform:
+            translateX(100%);
+
+    }
+
+}
+
+
+@keyframes heroGridMove {
+
+    from {
+
+        transform:
+            translate3d(0,0,0);
+
+    }
+
+    to {
+
+        transform:
+            translate3d(58px,58px,0);
+
+    }
+
+}
+
+
+@keyframes heroIn {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            translateY(13px)
+            scale(.995);
+
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            translateY(14px);
+
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes activityIn {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            translateY(16px);
+
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes orbitClockwise {
+
+    from {
+
+        transform:
+            rotate(0deg);
+
+    }
+
+    to {
+
+        transform:
+            rotate(360deg);
+
+    }
+
+}
+
+
+@keyframes orbitCounter {
+
+    from {
+
+        transform:
+            rotate(360deg);
+
+    }
+
+    to {
+
+        transform:
+            rotate(0deg);
+
+    }
+
+}
+
+
+@keyframes orbitPulse {
+
+    0%,
+    100% {
+
+        transform:
+            scale(1);
+
+        opacity:
+            .72;
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.035);
+
+        opacity:
+            1;
+
+    }
+
+}
+
+
+@keyframes coreFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-7px);
+
+    }
+
+}
+
+
+@keyframes nodeFloatA {
+
+    0%,
+    100% {
+
+        transform:
+            translate3d(0,0,0)
+            rotate(0deg);
+
+    }
+
+    50% {
+
+        transform:
+            translate3d(6px,-8px,0)
+            rotate(4deg);
+
+    }
+
+}
+
+
+@keyframes nodeFloatB {
+
+    0%,
+    100% {
+
+        transform:
+            translate3d(0,0,0);
+
+    }
+
+    50% {
+
+        transform:
+            translate3d(8px,5px,0);
+
+    }
+
+}
+
+
+@keyframes nodeFloatC {
+
+    0%,
+    100% {
+
+        transform:
+            translate3d(0,0,0)
+            rotate(0deg);
+
+    }
+
+    50% {
+
+        transform:
+            translate3d(-7px,7px,0)
+            rotate(-4deg);
+
+    }
+
+}
+
+
+/* =========================================================
+   YAZDIRMA
+   ========================================================= */
+
+@media print {
+
+    body {
+
+        color:
+            #111;
+
+        background:
+            #fff;
+
+    }
+
+
+    body::before,
+    body::after,
+    .topbar,
+    .feedback-area,
+    .modal-controls,
+    .zoom-info,
+    .memory-visual {
+
+        display:
+            none !important;
+
+    }
+
+
+    .container {
+
+        width:
+            100%;
+
+        padding:
+            0;
+
+    }
+
+
+    .hero {
+
+        display:
+            block;
+
+        min-height:
+            auto;
+
+        padding:
+            22px;
+
+        color:
+            #111;
+
+        background:
+            #fff;
+
+        border:
+            1px solid #ddd;
+
+        box-shadow:
+            none;
+
+    }
+
+
+    .hero::before,
+    .hero::after {
+
+        display:
+            none;
+
+    }
+
+
+    .hero h1,
+    .content-header h2,
+    .activity-title {
+
+        color:
+            #111;
+
+    }
+
+
+    .hero h1 span {
+
+        color:
+            #333;
+
+    }
+
+
+    .hero-description,
+    .objective-text,
+    .activity-body p,
+    .activity-subtitle {
+
+        color:
+            #222;
+
+    }
+
+
+    .objective,
+    .activity,
+    .cover {
+
+        box-shadow:
+            none;
+
+        background:
+            #fff;
+
+        border:
+            1px solid #ddd;
+
+    }
+
+
+    .activity {
+
+        page-break-inside:
+            avoid;
+
+    }
+
+
+    .activity::before,
+    .activity-header::after {
+
+        display:
+            none;
+
+    }
+
+
+    .activity-body {
+
+        max-height:
+            none !important;
+
+        opacity:
+            1 !important;
+
+        padding:
+            12px 24px 24px !important;
+
+        border-top:
+            1px solid #eee;
+
+    }
+
+
+    .cover {
+
+        height:
+            330px;
+
+        page-break-inside:
+            avoid;
+
+    }
+
+
+    .cover::after {
+
+        display:
+            none;
+
+    }
+
+
+    .teacher-question,
+    .scenario,
+    .instruction,
+    .insight,
+    .postit-box,
+    .closing-sentence {
+
+        color:
+            #222;
+
+        background:
+            #fff;
+
+        border:
+            1px solid #ddd;
+
+    }
+
+
+    footer {
+
+        color:
+            #111;
+
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media
+(max-width: 1020px) {
+
+    .hero {
+
+        grid-template-columns:
+            minmax(0,1fr)
+            245px;
+
+        gap:
+            30px;
+
+        padding:
+            43px 36px;
+
+    }
+
+
+    .memory-visual {
+
+        width:
+            235px;
+
+        height:
+            235px;
+
+    }
+
+
+    .memory-core {
+
+        width:
+            106px;
+
+        height:
+            106px;
+
+        border-radius:
+            29px;
+
+    }
+
+
+    .memory-core svg {
+
+        width:
+            55px;
+
+        height:
+            55px;
+
+    }
+
+
+    .memory-node {
+
+        width:
+            35px;
+
+        height:
+            35px;
+
+    }
+
+}
+
+
+@media
+(max-width: 760px) {
+
+    .topbar {
+
+        position:
+            relative;
+
+        align-items:
+            stretch;
+
+        flex-direction:
+            column;
+
+        padding:
+            14px;
+
+    }
+
+
+    .top-actions {
+
+        width:
+            100%;
+
+        display:
+            grid;
+
+        grid-template-columns:
+            repeat(3,minmax(0,1fr));
+
+    }
+
+
+    .top-btn {
+
+        padding-inline:
+            8px;
+
+        font-size:
+            11px;
+
+        text-align:
+            center;
+
+    }
+
+
+    .container {
+
+        width:
+            min(
+                calc(100% - 28px),
+                var(--page-width)
+            );
+
+        padding-top:
+            20px;
+
+    }
+
+
+    .hero {
+
+        grid-template-columns:
+            1fr;
+
+        min-height:
+            0;
+
+        padding:
+            34px 27px 30px;
+
+    }
+
+
+    .hero::after {
+
+        font-size:
+            62px;
+
+    }
+
+
+    .memory-visual {
+
+        justify-self:
+            center;
+
+        margin-top:
+            6px;
+
+    }
+
+
+    .cover {
+
+        height:
+            330px;
+
+    }
+
+
+    .activity-header {
+
+        grid-template-columns:
+            49px
+            minmax(0,1fr);
+
+        padding:
+            16px 53px 16px 17px;
+
+    }
+
+
+    .activity-body,
+    .activity.open .activity-body {
+
+        padding-left:
+            20px;
+
+        padding-right:
+            20px;
+
+    }
+
+
+    .feedback-area {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .feedback-btn {
+
+        width:
+            100%;
+
+    }
+
+
+    .feedback-area::after {
+
+        right:
+            10px;
+
+    }
+
+}
+
+
+@media
+(max-width: 540px) {
+
+    .top-actions {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .container {
+
+        width:
+            min(
+                calc(100% - 20px),
+                var(--page-width)
+            );
+
+    }
+
+
+    .hero {
+
+        padding:
+            30px 20px 26px;
+
+        border-radius:
+            22px;
+
+    }
+
+
+    .hero h1 {
+
+        font-size:
+            35px;
+
+        letter-spacing:
+            -1.4px;
+
+    }
+
+
+    .hero-description {
+
+        font-size:
+            13.5px;
+
+    }
+
+
+    .hero::after {
+
+        right:
+            7px;
+
+        bottom:
+            -1px;
+
+        font-size:
+            46px;
+
+        letter-spacing:
+            -4px;
+
+    }
+
+
+    .memory-visual {
+
+        width:
+            185px;
+
+        height:
+            185px;
+
+    }
+
+
+    .memory-core {
+
+        width:
+            83px;
+
+        height:
+            83px;
+
+        border-radius:
+            22px;
+
+    }
+
+
+    .memory-core svg {
+
+        width:
+            43px;
+
+        height:
+            43px;
+
+    }
+
+
+    .memory-node {
+
+        width:
+            29px;
+
+        height:
+            29px;
+
+        border-radius:
+            9px;
+
+    }
+
+
+    .memory-node svg {
+
+        width:
+            14px;
+
+        height:
+            14px;
+
+    }
+
+
+    .memory-node.photo {
+
+        top:
+            8px;
+
+        left:
+            23px;
+
+    }
+
+
+    .memory-node.archive {
+
+        right:
+            0;
+
+        top:
+            66px;
+
+    }
+
+
+    .memory-node.people {
+
+        bottom:
+            9px;
+
+        left:
+            41px;
+
+    }
+
+
+    .memory-caption {
+
+        bottom:
+            17px;
+
+        font-size:
+            6.8px;
+
+    }
+
+
+    .objective {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .objective::after {
+
+        font-size:
+            28px;
+
+    }
+
+
+    .cover {
+
+        height:
+            270px;
+
+        border-radius:
+            19px;
+
+    }
+
+
+    .cover-overlay {
+
+        padding:
+            20px;
+
+    }
+
+
+    .cover-overlay-title {
+
+        font-size:
+            17px;
+
+    }
+
+
+    .cover::after {
+
+        top:
+            11px;
+
+        right:
+            11px;
+
+    }
+
+
+    .content-header {
+
+        padding-left:
+            0;
+
+    }
+
+
+    .content-header::before {
+
+        display:
+            none;
+
+    }
+
+
+    .activity-title {
+
+        font-size:
+            15px;
+
+    }
+
+
+    .activity-subtitle {
+
+        font-size:
+            10px;
+
+    }
+
+
+    .teacher-question {
+
+        padding-left:
+            42px;
+
+    }
+
+
+    .scenario {
+
+        padding:
+            21px 19px 21px 25px;
+
+        font-size:
+            13px;
+
+    }
+
+
+    .instruction,
+    .insight {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .closing-sentence {
+
+        padding-inline:
+            18px;
+
+    }
+
+
+    .closing-sentence::before,
+    .closing-sentence::after {
+
+        display:
+            none;
+
+    }
+
+
+    .image-modal {
+
+        padding:
+            8px;
+
+    }
+
+
+    .modal-content {
+
+        border-radius:
+            14px;
+
+    }
+
+
+    #modalImage {
+
+        max-width:
+            98%;
+
+        max-height:
+            86%;
+
+    }
+
+}
+
+
+
+
+/* =========================================================
+   GELİŞMİŞ RESPONSIVE DÜZEN
+   AKILLI TAHTA • TABLET • TELEFON
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   GENEL AKILLI TAHTA / BÜYÜK MASAÜSTÜ
+   1400px ve üzeri
+   --------------------------------------------------------- */
+
+@media (min-width: 1400px) {
+
+    :root {
+        --page-width: 1380px;
+    }
+
+    .topbar {
+        min-height: 78px;
+        padding:
+            14px max(
+                34px,
+                calc((100vw - var(--page-width)) / 2)
+            );
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .brand-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
+    }
+
+    .top-btn {
+        min-height: 44px;
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    .container {
+        width:
+            min(
+                var(--page-width),
+                calc(100% - 64px)
+            );
+        padding-top: 34px;
+    }
+
+    .hero {
+        min-height: 500px;
+        grid-template-columns:
+            minmax(0,1fr)
+            390px;
+        gap: 58px;
+        padding: 54px 60px;
+    }
+
+    .hero h1 {
+        font-size:
+            clamp(
+                48px,
+                4vw,
+                64px
+            );
+    }
+
+    .hero-description {
+        max-width: 760px;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .hero-tag {
+        font-size: 10px;
+        padding: 8px 12px;
+    }
+
+    .hero-audio {
+        max-width: 760px;
+        margin-top: 28px;
+        padding: 16px;
+    }
+
+    .audio-title {
+        font-size: 14px;
+    }
+
+    .audio-status {
+        font-size: 10px;
+    }
+
+    .memory-visual {
+        width: 350px;
+        height: 350px;
+    }
+
+    .memory-core {
+        width: 155px;
+        height: 155px;
+        border-radius: 42px;
+    }
+
+    .memory-core svg {
+        width: 78px;
+        height: 78px;
+    }
+
+    .memory-node {
+        width: 46px;
+        height: 46px;
+    }
+
+    .objective {
+        padding: 20px 22px;
+    }
+
+    .objective-text {
+        font-size: 14px;
+    }
+
+    .cover {
+        height: 500px;
+    }
+
+    .cover-overlay {
+        padding: 36px;
+    }
+
+    .cover-overlay-title {
+        font-size: 24px;
+    }
+
+    .cover-overlay-text {
+        font-size: 13px;
+    }
+
+    .content-header h2 {
+        font-size: 40px;
+    }
+
+    .content-header p {
+        font-size: 13px;
+    }
+
+    .activity-header {
+        min-height: 96px;
+        grid-template-columns:
+            60px
+            minmax(0,1fr);
+        padding: 20px 64px 20px 24px;
+    }
+
+    .activity-number {
+        width: 56px;
+        height: 56px;
+        font-size: 16px;
+    }
+
+    .activity-title {
+        font-size: 19px;
+    }
+
+    .activity-subtitle {
+        font-size: 12px;
+    }
+
+    .activity.open .activity-body {
+        padding: 27px 34px 32px;
+    }
+
+    .activity-body p {
+        font-size: 15px;
+        line-height: 1.82;
+    }
+
+    .teacher-question,
+    .scenario,
+    .instruction-text,
+    .insight-text,
+    .postit-text,
+    .closing-sentence {
+        font-size: 14px;
+    }
+
+    .feedback-area {
+        padding: 27px 30px;
+    }
+
+    .feedback-area h3 {
+        font-size: 17px;
+    }
+
+    .feedback-area p {
+        font-size: 12.5px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   AKILLI TAHTA YATAY
+   1100px - 1399px
+   --------------------------------------------------------- */
+
+@media
+(min-width: 1100px)
+and
+(max-width: 1399px) {
+
+    :root {
+        --page-width: 1220px;
+    }
+
+    .container {
+        width:
+            min(
+                var(--page-width),
+                calc(100% - 44px)
+            );
+    }
+
+    .hero {
+        min-height: 470px;
+        grid-template-columns:
+            minmax(0,1fr)
+            330px;
+        gap: 42px;
+        padding: 46px 48px;
+    }
+
+    .hero h1 {
+        font-size:
+            clamp(
+                40px,
+                4.3vw,
+                55px
+            );
+    }
+
+    .hero-description {
+        font-size: 15.5px;
+    }
+
+    .memory-visual {
+        width: 300px;
+        height: 300px;
+    }
+
+    .cover {
+        height: 430px;
+    }
+
+    .activity-title {
+        font-size: 17.5px;
+    }
+
+    .activity-body p {
+        font-size: 13.8px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   TABLET YATAY / KÜÇÜK LAPTOP
+   820px - 1099px
+   --------------------------------------------------------- */
+
+@media
+(min-width: 820px)
+and
+(max-width: 1099px) {
+
+    .topbar {
+        min-height: auto;
+        padding: 13px 22px;
+    }
+
+    .brand {
+        font-size: 13px;
+    }
+
+    .top-btn {
+        min-height: 40px;
+        padding: 8px 11px;
+        font-size: 11.5px;
+    }
+
+    .container {
+        width:
+            min(
+                calc(100% - 34px),
+                1040px
+            );
+        padding-top: 24px;
+    }
+
+    .hero {
+        min-height: 0;
+        grid-template-columns:
+            minmax(0,1fr)
+            235px;
+        gap: 28px;
+        padding: 36px 30px;
+        border-radius: 25px;
+    }
+
+    .hero h1 {
+        font-size:
+            clamp(
+                35px,
+                4.5vw,
+                46px
+            );
+    }
+
+    .hero-description {
+        font-size: 14px;
+        line-height: 1.72;
+    }
+
+    .hero-audio {
+        margin-top: 20px;
+        padding: 12px;
+    }
+
+    .audio-topline {
+        grid-template-columns:
+            40px
+            minmax(0,1fr);
+    }
+
+    .audio-file-badge {
+        display: none;
+    }
+
+    .audio-symbol {
+        width: 40px;
+        height: 40px;
+    }
+
+    .audio-main-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .memory-visual {
+        width: 220px;
+        height: 220px;
+    }
+
+    .memory-core {
+        width: 98px;
+        height: 98px;
+        border-radius: 27px;
+    }
+
+    .memory-core svg {
+        width: 50px;
+        height: 50px;
+    }
+
+    .memory-node {
+        width: 33px;
+        height: 33px;
+    }
+
+    .objective {
+        grid-template-columns:
+            50px
+            minmax(0,1fr);
+    }
+
+    .cover {
+        height: 360px;
+    }
+
+    .cover-overlay {
+        padding: 25px;
+    }
+
+    .content-header {
+        margin-top: 6px;
+    }
+
+    .activity-header {
+        grid-template-columns:
+            48px
+            minmax(0,1fr);
+        padding: 17px 54px 17px 18px;
+    }
+
+    .activity-number {
+        width: 45px;
+        height: 45px;
+    }
+
+    .activity-title {
+        font-size: 16px;
+    }
+
+    .activity-subtitle {
+        font-size: 10.5px;
+    }
+
+    .activity.open .activity-body {
+        padding: 20px 22px 24px;
+    }
+
+    .activity-body p {
+        font-size: 13px;
+    }
+
+    .teacher-question,
+    .scenario {
+        font-size: 13px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   TABLET DİKEY
+   600px - 819px
+   --------------------------------------------------------- */
+
+@media
+(min-width: 600px)
+and
+(max-width: 819px) {
+
+    .topbar {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px 18px;
+    }
+
+    .brand {
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    .top-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns:
+            repeat(3, minmax(0,1fr));
+        gap: 8px;
+    }
+
+    .top-btn {
+        min-height: 44px;
+        font-size: 11px;
+    }
+
+    .container {
+        width:
+            min(
+                calc(100% - 28px),
+                760px
+            );
+        padding-top: 20px;
+    }
+
+    .hero {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 34px 28px 30px;
+        border-radius: 24px;
+    }
+
+    .hero-copy {
+        order: 1;
+    }
+
+    .memory-visual {
+        order: 2;
+        justify-self: center;
+        width: 230px;
+        height: 230px;
+        margin-top: 4px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        max-width: 100%;
+        font-size: 14.5px;
+    }
+
+    .hero-audio {
+        max-width: 100%;
+        margin-top: 22px;
+    }
+
+    .objective {
+        grid-template-columns:
+            50px
+            minmax(0,1fr);
+        padding: 16px;
+    }
+
+    .cover {
+        height: 340px;
+    }
+
+    .cover-overlay {
+        padding: 24px;
+    }
+
+    .cover-overlay-title {
+        font-size: 20px;
+    }
+
+    .content-header {
+        max-width: 100%;
+    }
+
+    .activity-header {
+        min-height: 84px;
+        grid-template-columns:
+            48px
+            minmax(0,1fr);
+        padding: 16px 52px 16px 18px;
+    }
+
+    .activity-number {
+        width: 44px;
+        height: 44px;
+    }
+
+    .activity-title {
+        font-size: 16px;
+    }
+
+    .activity.open .activity-body {
+        padding: 21px 21px 24px;
+    }
+
+    .teacher-question {
+        padding-left: 44px;
+    }
+
+    .feedback-area {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .feedback-btn {
+        width: 100%;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   TELEFON
+   0px - 599px
+   --------------------------------------------------------- */
+
+@media
+(max-width: 599px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .topbar {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .brand {
+        justify-content: center;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .top-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .top-btn {
+        width: 100%;
+        min-height: 46px;
+        font-size: 12px;
+        border-radius: 12px;
+    }
+
+    .container {
+        width:
+            min(
+                calc(100% - 18px),
+                560px
+            );
+        padding-top: 14px;
+        padding-bottom: 42px;
+    }
+
+    .hero {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 26px 18px 22px;
+        border-radius: 21px;
+    }
+
+    .hero-tag {
+        font-size: 8px;
+        padding: 6px 9px;
+    }
+
+    .hero h1 {
+        font-size:
+            clamp(
+                31px,
+                10vw,
+                39px
+            );
+        line-height: 1.08;
+        letter-spacing: -1.2px;
+    }
+
+    .hero-description {
+        max-width: 100%;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .hero-audio {
+        margin-top: 18px;
+        padding: 11px;
+        border-radius: 15px;
+    }
+
+    .audio-topline {
+        grid-template-columns:
+            40px
+            minmax(0,1fr);
+        gap: 9px;
+        margin-bottom: 10px;
+    }
+
+    .audio-symbol {
+        width: 40px;
+        height: 40px;
+    }
+
+    .audio-title {
+        font-size: 12.5px;
+    }
+
+    .audio-status {
+        font-size: 8.5px;
+    }
+
+    .audio-file-badge {
+        display: none;
+    }
+
+    .audio-controls {
+        grid-template-columns:
+            42px
+            minmax(0,1fr)
+            40px;
+        gap: 8px;
+    }
+
+    .audio-main-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .audio-mute-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .audio-wave {
+        height: 18px;
+    }
+
+    .audio-progress-row {
+        gap: 7px;
+    }
+
+    .audio-time {
+        min-width: 58px;
+        font-size: 7px;
+    }
+
+    .memory-visual {
+        justify-self: center;
+        width: 180px;
+        height: 180px;
+        margin-top: 0;
+    }
+
+    .memory-core {
+        width: 80px;
+        height: 80px;
+        border-radius: 22px;
+    }
+
+    .memory-core svg {
+        width: 41px;
+        height: 41px;
+    }
+
+    .memory-node {
+        width: 28px;
+        height: 28px;
+    }
+
+    .memory-node svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .memory-node.photo {
+        top: 7px;
+        left: 22px;
+    }
+
+    .memory-node.archive {
+        right: 0;
+        top: 64px;
+    }
+
+    .memory-node.people {
+        left: 39px;
+        bottom: 9px;
+    }
+
+    .memory-caption {
+        bottom: 16px;
+        font-size: 6.5px;
+    }
+
+    .hero::after {
+        right: 7px;
+        bottom: 0;
+        font-size: 44px;
+        letter-spacing: -3px;
+    }
+
+    .objective {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .objective-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .objective-label {
+        font-size: 8px;
+    }
+
+    .objective-text {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .objective::after {
+        font-size: 26px;
+    }
+
+    .cover-section {
+        margin-bottom: 36px;
+    }
+
+    .section-mini-title {
+        font-size: 10px;
+    }
+
+    .cover {
+        height: 250px;
+        border-radius: 18px;
+    }
+
+    .cover-overlay {
+        padding: 18px;
+    }
+
+    .cover-overlay-title {
+        font-size: 17px;
+        line-height: 1.3;
+    }
+
+    .cover-overlay-text {
+        font-size: 10px;
+    }
+
+    .cover::after {
+        right: 10px;
+        top: 10px;
+        padding: 5px 8px;
+        font-size: 7px;
+    }
+
+    .content-header {
+        max-width: 100%;
+        padding-left: 0;
+        margin-bottom: 18px;
+    }
+
+    .content-header::before {
+        display: none;
+    }
+
+    .content-header h2 {
+        font-size: 29px;
+    }
+
+    .content-header p {
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    .activity {
+        border-radius: 17px;
+        margin-bottom: 11px;
+    }
+
+    .activity-header {
+        min-height: 80px;
+        grid-template-columns:
+            45px
+            minmax(0,1fr);
+        gap: 11px;
+        padding: 15px 48px 15px 15px;
+    }
+
+    .activity-number {
+        width: 43px;
+        height: 43px;
+        border-radius: 12px;
+        font-size: 13px;
+    }
+
+    .activity-title {
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    .activity-subtitle {
+        font-size: 9.5px;
+        line-height: 1.45;
+    }
+
+    .activity-header::after {
+        right: 12px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .activity.open .activity-body {
+        padding: 18px 16px 20px;
+    }
+
+    .activity-body p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .step-label {
+        font-size: 8px;
+        padding: 5px 8px;
+        white-space: normal;
+    }
+
+    .teacher-question {
+        margin: 14px 0;
+        padding: 14px 14px 14px 42px;
+        font-size: 12.5px;
+        line-height: 1.65;
+    }
+
+    .scenario {
+        margin: 16px 0;
+        padding: 19px 16px 19px 23px;
+        border-radius: 14px;
+        font-size: 12.5px;
+        line-height: 1.75;
+    }
+
+    .instruction,
+    .insight {
+        grid-template-columns: 1fr;
+        padding: 13px;
+    }
+
+    .instruction-icon,
+    .insight-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .instruction-text,
+    .insight-text {
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .postit-box {
+        grid-template-columns:
+            42px
+            minmax(0,1fr);
+        padding: 13px;
+    }
+
+    .postit-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .postit-text {
+        font-size: 12px;
+    }
+
+    .closing-sentence {
+        padding: 18px 16px;
+        font-size: 12.5px;
+        line-height: 1.7;
+    }
+
+    .closing-sentence::before,
+    .closing-sentence::after {
+        display: none;
+    }
+
+    .feedback-area {
+        margin-top: 30px;
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 16px;
+    }
+
+    .feedback-area h3 {
+        font-size: 14px;
+    }
+
+    .feedback-area p {
+        font-size: 10.5px;
+        line-height: 1.55;
+    }
+
+    .feedback-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    footer {
+        margin-top: 38px;
+    }
+
+    .teacher-name {
+        font-size: 11px;
+    }
+
+    .footer-small {
+        font-size: 8.5px;
+        line-height: 1.5;
+    }
+
+    .image-modal {
+        padding: 6px;
+    }
+
+    .modal-content {
+        border-radius: 12px;
+    }
+
+    #modalImage {
+        max-width: 98%;
+        max-height: 84%;
+    }
+
+    .modal-controls {
+        top: 10px;
+        right: 10px;
+        gap: 5px;
+    }
+
+    .modal-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+
+    .zoom-info {
+        bottom: 10px;
+        font-size: 9px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   ÇOK KÜÇÜK TELEFONLAR
+   --------------------------------------------------------- */
+
+@media
+(max-width: 380px) {
+
+    .container {
+        width:
+            calc(100% - 12px);
+    }
+
+    .hero {
+        padding:
+            23px 15px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .audio-controls {
+        grid-template-columns:
+            40px
+            minmax(0,1fr)
+            38px;
+    }
+
+    .audio-main-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .audio-mute-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .audio-wave {
+        display: none;
+    }
+
+    .audio-progress-row {
+        margin-top: 2px;
+    }
+
+    .memory-visual {
+        width: 160px;
+        height: 160px;
+    }
+
+    .activity-header {
+        grid-template-columns:
+            40px
+            minmax(0,1fr);
+        padding:
+            14px 44px 14px 13px;
+    }
+
+    .activity-number {
+        width: 39px;
+        height: 39px;
+    }
+
+    .activity-title {
+        font-size: 14px;
+    }
+
+    .activity-subtitle {
+        font-size: 9px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   YATAY TELEFON
+   --------------------------------------------------------- */
+
+@media
+(max-height: 500px)
+and
+(orientation: landscape)
+and
+(max-width: 900px) {
+
+    .topbar {
+        position: relative;
+    }
+
+    .hero {
+        grid-template-columns:
+            minmax(0,1fr)
+            190px;
+        gap: 18px;
+        padding: 24px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-description {
+        font-size: 12.5px;
+    }
+
+    .memory-visual {
+        width: 180px;
+        height: 180px;
+    }
+
+    .hero-audio {
+        margin-top: 15px;
+    }
+
+    .cover {
+        height: 280px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   DOKUNMATİK EKRANLAR
+   --------------------------------------------------------- */
+
+@media
+(hover: none)
+and
+(pointer: coarse) {
+
+    .top-btn,
+    .audio-main-btn,
+    .audio-mute-btn,
+    .feedback-btn,
+    .modal-btn {
+        min-height: 44px;
+    }
+
+    .activity-header {
+        min-height: 84px;
+    }
+
+    .activity:hover,
+    .top-btn:hover,
+    .feedback-btn:hover,
+    .audio-main-btn:hover {
+        transform: none;
+    }
+
+    .cover:hover img {
+        transform: none;
+        filter: none;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   AKILLI TAHTA / TABLET İÇİN OKUNABİLİRLİK
+   --------------------------------------------------------- */
+
+@media
+(min-width: 768px)
+and
+(pointer: coarse) {
+
+    .top-btn {
+        min-height: 46px;
+        padding-inline: 15px;
+    }
+
+    .activity-header {
+        min-height: 92px;
+    }
+
+    .activity-title {
+        font-size: 18px;
+    }
+
+    .activity-subtitle {
+        font-size: 11.5px;
+    }
+
+    .activity-body p {
+        font-size: 14px;
+    }
+
+    .teacher-question,
+    .scenario,
+    .instruction-text,
+    .insight-text {
+        font-size: 13.5px;
+    }
+}
+
+
+
+
+
+/* =========================================================
+   SES OYNATICI • GELİŞMİŞ KONTROLLER
+   10 SN GERİ / İLERİ • 1X / 1.5X / 2X
+   ========================================================= */
+
+.audio-extra-controls {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        12px;
+
+    flex-wrap:
+        wrap;
+
+    margin-top:
+        12px;
+
+    padding-top:
+        11px;
+
+    border-top:
+        1px solid rgba(255,255,255,.055);
+
+}
+
+
+.audio-skip-group {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+}
+
+
+.audio-skip-btn {
+
+    min-height:
+        36px;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        6px;
+
+    padding:
+        7px 10px;
+
+    border:
+        1px solid rgba(255,255,255,.07);
+
+    border-radius:
+        10px;
+
+    color:
+        #9ba6af;
+
+    background:
+        rgba(255,255,255,.025);
+
+    cursor:
+        pointer;
+
+    font-size:
+        9px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        .25px;
+
+    transition:
+        transform .2s ease,
+        color .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+
+}
+
+
+.audio-skip-btn:hover {
+
+    transform:
+        translateY(-1px);
+
+    color:
+        var(--cyan-light);
+
+    border-color:
+        rgba(116,201,211,.16);
+
+    background:
+        rgba(116,201,211,.04);
+
+}
+
+
+.audio-skip-btn svg {
+
+    width:
+        15px;
+
+    height:
+        15px;
+
+    fill:
+        none;
+
+    stroke:
+        currentColor;
+
+    stroke-width:
+        1.8;
+
+    stroke-linecap:
+        round;
+
+    stroke-linejoin:
+        round;
+
+}
+
+
+.audio-speed {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+}
+
+
+.audio-speed-label {
+
+    color:
+        #6f7b84;
+
+    font-size:
+        8px;
+
+    font-weight:
+        850;
+
+    letter-spacing:
+        .8px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.audio-speed-options {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        3px;
+
+    padding:
+        3px;
+
+    border:
+        1px solid rgba(255,255,255,.06);
+
+    border-radius:
+        10px;
+
+    background:
+        rgba(255,255,255,.018);
+
+}
+
+
+.audio-speed-btn {
+
+    min-width:
+        38px;
+
+    min-height:
+        30px;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        5px 8px;
+
+    border:
+        0;
+
+    border-radius:
+        7px;
+
+    color:
+        #77838c;
+
+    background:
+        transparent;
+
+    cursor:
+        pointer;
+
+    font-size:
+        9px;
+
+    font-weight:
+        850;
+
+    transition:
+        color .2s ease,
+        background .2s ease,
+        transform .2s ease;
+
+}
+
+
+.audio-speed-btn:hover {
+
+    color:
+        #cfd6db;
+
+    background:
+        rgba(255,255,255,.035);
+
+}
+
+
+.audio-speed-btn.active {
+
+    color:
+        #171208;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold),
+            var(--gold-light)
+        );
+
+    box-shadow:
+        0 5px 14px rgba(214,179,106,.10);
+
+}
+
+
+@media
+(max-width: 599px) {
+
+    .audio-extra-controls {
+
+        align-items:
+            stretch;
+
+        flex-direction:
+            column;
+
+        gap:
+            10px;
+
+    }
+
+
+    .audio-skip-group {
+
+        display:
+            grid;
+
+        grid-template-columns:
+            1fr 1fr;
+
+        width:
+            100%;
+
+    }
+
+
+    .audio-skip-btn {
+
+        min-height:
+            42px;
+
+        width:
+            100%;
+
+        font-size:
+            9.5px;
+
+    }
+
+
+    .audio-speed {
+
+        width:
+            100%;
+
+        justify-content:
+            space-between;
+
+    }
+
+
+    .audio-speed-options {
+
+        flex:
+            1;
+
+        display:
+            grid;
+
+        grid-template-columns:
+            repeat(3,minmax(0,1fr));
+
+    }
+
+
+    .audio-speed-btn {
+
+        min-height:
+            38px;
+
+    }
+
+}
+
+
+@media
+(hover: none)
+and
+(pointer: coarse) {
+
+    .audio-skip-btn,
+    .audio-speed-btn {
+
+        min-height:
+            44px;
+
+    }
+
+
+    .audio-skip-btn:hover,
+    .audio-speed-btn:hover {
+
+        transform:
+            none;
+
+    }
+
+}
+
+
+@media print {
+
+    .audio-extra-controls {
+
+        display:
+            none !important;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   HAREKET AZALTMA
+   ========================================================= */
+
+@media
+(prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior:
+            auto;
+
+    }
+
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration:
+            .001ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            .001ms !important;
+
+    }
+
+}
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ÜST BAR
+===================================================== -->
+
+<header class="topbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🧭
+        </div>
+
+        <div>
+            Tarih Etkinlik Kılavuzu
+        </div>
+
+    </div>
+
+
+    <div class="top-actions">
+
+        <a
+            href="javascript:history.back()"
+            class="top-btn">
+
+            ← Geri Dön
+
+        </a>
+
+
+        <button
+            class="top-btn"
+            onclick="window.print()">
+
+            🖨️ Yazdır
+
+        </button>
+
+
+        <a
+            href="mailto:oguzgk37@gmail.com?subject=Seni Sen Yapan Değerler Silinseydi Etkinliği Hakkında Görüş"
+            class="top-btn primary">
+
+            ✉️ Görüş Bildir
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<main class="container">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+
+<section class="hero">
+
+    <div class="hero-copy">
+
+        <div class="hero-tag">
+            TARİH • 9. SINIF • ETKİNLİK
+        </div>
+
+        <h1>
+            Seni Sen Yapan
+            <span>Değerler Silinseydi</span>
+        </h1>
+
+        <p class="hero-description">
+
+            Öğrencilerin bireysel hafıza, geçmiş, kimlik ve
+            ortak hafıza arasındaki ilişkiyi sorgulayarak
+            tarih öğrenmenin birey ve toplum açısından
+            önemini keşfetmelerini amaçlayan öğretmen
+            rehberliğinde bir düşünme etkinliği.
+
+        </p>
+
+
+        <!-- =================================================
+             ETKİNLİK TANITIM SESİ
+             SES DOSYASI:
+             sesler/etkinlik-tanitimi.mp3
+             ================================================= -->
+
+        <div
+            class="hero-audio"
+            id="heroAudioPlayer"
+        >
+
+            <div class="audio-topline">
+
+                <div
+                    class="audio-symbol"
+                    aria-hidden="true"
+                >
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M5 10v4"></path>
+
+                        <path d="M9 7v10"></path>
+
+                        <path d="M13 4v16"></path>
+
+                        <path d="M17 8v8"></path>
+
+                        <path d="M21 10v4"></path>
+
+                    </svg>
+
+                </div>
+
+
+                <div class="audio-copy">
+
+                    <div class="audio-kicker">
+                        Etkinlik Tanıtımı
+                    </div>
+
+                    <div class="audio-title">
+                        Etkinliği Dinle
+                    </div>
+
+                    <div
+                        class="audio-status"
+                        id="audioStatus"
+                    >
+                        Kısa sesli tanıtım • Oynatmak için düğmeye bas
+                    </div>
+
+                </div>
+
+
+                <div class="audio-file-badge">
+                    MP3 • Sesli Rehber
+                </div>
+
+            </div>
+
+
+            <div class="audio-controls">
+
+                <button
+                    type="button"
+                    class="audio-main-btn"
+                    id="audioPlayBtn"
+                    aria-label="Etkinlik tanıtım sesini oynat"
+                    title="Oynat / Duraklat"
+                >
+
+                    <svg
+                        id="audioPlayIcon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="M8 5l11 7-11 7z"></path>
+                    </svg>
+
+                </button>
+
+
+                <div class="audio-track-area">
+
+                    <div
+                        class="audio-wave"
+                        aria-hidden="true"
+                    >
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+
+
+                    <div class="audio-progress-row">
+
+                        <input
+                            type="range"
+                            class="audio-progress"
+                            id="audioProgress"
+                            min="0"
+                            max="100"
+                            value="0"
+                            step="0.1"
+                            aria-label="Ses kaydı ilerleme çubuğu"
+                        >
+
+                        <div
+                            class="audio-time"
+                            id="audioTime"
+                        >
+                            0:00 / --:--
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="audio-mute-btn"
+                    id="audioMuteBtn"
+                    aria-label="Sesi kapat"
+                    title="Sesi Aç / Kapat"
+                >
+
+                    <svg
+                        id="audioVolumeIcon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+
+                        <path d="M5 10v4h4l5 4V6l-5 4H5z"></path>
+
+                        <path d="M17 9c1 .8 1.5 1.8 1.5 3S18 14.2 17 15"></path>
+
+                        <path d="M19 6.5c2 1.5 3 3.3 3 5.5s-1 4-3 5.5"></path>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+
+            <!-- =============================================
+                 GELİŞMİŞ SES KONTROLLERİ
+                 ============================================= -->
+
+            <div class="audio-extra-controls">
+
+
+                <div class="audio-skip-group">
+
+
+                    <button
+                        type="button"
+                        class="audio-skip-btn"
+                        id="audioBack10"
+                        aria-label="10 saniye geri al"
+                        title="10 saniye geri"
+                    >
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                            <path d="M9 7H4v-5"></path>
+
+                            <path d="M4 7a9 9 0 1 1-1 8"></path>
+
+                        </svg>
+
+                        <span>
+                            10 sn geri
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="audio-skip-btn"
+                        id="audioForward10"
+                        aria-label="10 saniye ileri al"
+                        title="10 saniye ileri"
+                    >
+
+                        <span>
+                            10 sn ileri
+                        </span>
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                            <path d="M15 7h5v-5"></path>
+
+                            <path d="M20 7a9 9 0 1 0 1 8"></path>
+
+                        </svg>
+
+                    </button>
+
+
+                </div>
+
+
+                <div class="audio-speed">
+
+
+                    <span class="audio-speed-label">
+
+                        Hız
+
+                    </span>
+
+
+                    <div
+                        class="audio-speed-options"
+                        role="group"
+                        aria-label="Ses oynatma hızı"
+                    >
+
+
+                        <button
+                            type="button"
+                            class="audio-speed-btn active"
+                            data-speed="1"
+                            aria-pressed="true"
+                        >
+                            1x
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="audio-speed-btn"
+                            data-speed="1.5"
+                            aria-pressed="false"
+                        >
+                            1.5x
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="audio-speed-btn"
+                            data-speed="2"
+                            aria-pressed="false"
+                        >
+                            2x
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <div
+                class="audio-error"
+                id="audioError"
+            >
+                Ses dosyası bulunamadı. HTML dosyasının bulunduğu klasörde
+                <strong>sesler</strong> adlı bir klasör oluşturup ses kaydını
+                <strong>etkinlik-tanitimi.mp3</strong> adıyla içine ekleyin.
+            </div>
+
+
+            <audio
+                id="introAudio"
+                preload="metadata"
+            >
+                <source
+                    src="etkinlik-tanitimi.mp3"
+                    type="audio/mpeg"
+                >
+            </audio>
+
+        </div>
+
+
+    </div>
+
+
+    <div
+        class="memory-visual"
+        aria-hidden="true"
+    >
+
+        <div class="memory-orbit outer"></div>
+        <div class="memory-orbit middle"></div>
+        <div class="memory-orbit inner"></div>
+
+        <div class="memory-axis"></div>
+        <div class="memory-axis horizontal"></div>
+
+
+        <div class="memory-node photo">
+
+            <svg viewBox="0 0 24 24">
+
+                <rect
+                    x="4"
+                    y="5"
+                    width="16"
+                    height="14"
+                    rx="2"
+                ></rect>
+
+                <circle
+                    cx="9"
+                    cy="10"
+                    r="2"
+                ></circle>
+
+                <path d="M5 17l4-4 3 3 2-2 5 3"></path>
+
+            </svg>
+
+        </div>
+
+
+        <div class="memory-node archive">
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="M5 4h14v16H5z"></path>
+
+                <path d="M8 8h8"></path>
+
+                <path d="M8 12h8"></path>
+
+                <path d="M8 16h5"></path>
+
+            </svg>
+
+        </div>
+
+
+        <div class="memory-node people">
+
+            <svg viewBox="0 0 24 24">
+
+                <circle
+                    cx="8"
+                    cy="8"
+                    r="2.3"
+                ></circle>
+
+                <circle
+                    cx="16"
+                    cy="8"
+                    r="2.3"
+                ></circle>
+
+                <path d="M3.5 18c0-3.1 2-5.2 4.5-5.2s4.5 2.1 4.5 5.2"></path>
+
+                <path d="M11.5 18c0-3.1 2-5.2 4.5-5.2s4.5 2.1 4.5 5.2"></path>
+
+            </svg>
+
+        </div>
+
+
+        <div class="memory-core">
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="M12 21s-7-4.2-7-10.2A4.8 4.8 0 0 1 13.4 7.7 4.8 4.8 0 0 1 22 10.8C22 16.8 15 21 12 21z"></path>
+
+                <path d="M9 10.5c.8-.9 1.8-1.3 3-1.3"></path>
+
+                <path d="M8.5 14h7"></path>
+
+                <path d="M10 17h4"></path>
+
+            </svg>
+
+        </div>
+
+
+        <div class="memory-caption">
+            Hafıza • Kimlik • Geçmiş
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =====================================================
+     KAZANIM
+===================================================== -->
+
+<section class="objective">
+
+    <div class="objective-icon">
+        🎯
+    </div>
+
+
+    <div>
+
+        <div class="objective-label">
+
+            Öğrenme Alanı / Kazanım
+
+        </div>
+
+
+        <div class="objective-text">
+
+            <strong>
+                TAR.9.1.1.
+            </strong>
+
+            Tarih öğrenmenin bireye ve topluma
+            faydalarını yorumlayabilme
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     KAPAK GÖRSELİ
+===================================================== -->
+
+<section class="cover-section">
+
+    <div class="section-mini-title">
+
+        🖼️ Etkinlik Kapak Görseli
+
+    </div>
+
+
+    <div
+        class="cover"
+        onclick="openImageModal()">
+
+
+        <img
+            src="kapak.jpg"
+            id="coverImage"
+            alt="Seni Sen Yapan Değerler Silinseydi etkinlik kapak görseli"
+            onerror="showPlaceholder()">
+
+
+        <div
+            class="cover-placeholder"
+            id="coverPlaceholder"
+            style="display:none;">
+
+            <div class="cover-placeholder-icon">
+                🪪
+            </div>
+
+
+            <strong>
+                Kapak görseli için ayrılmış alan
+            </strong>
+
+
+            <span>
+
+                "kapak.jpg" dosyanızı HTML dosyasıyla
+                aynı klasöre yerleştirin.
+
+            </span>
+
+        </div>
+
+
+        <div class="cover-overlay">
+
+            <div class="cover-overlay-title">
+
+                Seni Sen Yapan Değerler Silinseydi
+
+            </div>
+
+
+            <div class="cover-overlay-text">
+
+                Hafıza, kimlik ve tarih arasındaki bağı keşfetme
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ETKİNLİK BAŞLIĞI
+===================================================== -->
+
+<section class="content-header">
+
+    <h2>
+        Etkinlik Akışı
+    </h2>
+
+    <p>
+        Bölümlere tıklayarak öğretmen uygulama kılavuzunu açabilirsiniz.
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     1. BÖLÜM
+===================================================== -->
+
+<article class="activity open">
+
+    <div class="activity-header">
+
+        <div class="activity-number">
+            01
+        </div>
+
+
+        <div>
+
+            <h3 class="activity-title">
+                Dikkat Çekme ve Duygusal Başlangıç
+            </h3>
+
+            <div class="activity-subtitle">
+                Kimlik, hafıza ve geçmiş üzerinden düşünmeye başlama
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="activity-body">
+
+        <div class="step-label">
+            🪪 A • DİKKAT ÇEKME VE DUYGUSAL BAŞLANGIÇ
+        </div>
+
+
+        <p>
+
+            Öğretmen derse öğrencilerin dikkatini çekmek amacıyla
+            temsili bir kimlik kartını eline alarak başlar.
+            Kimlik kartını kısa süre inceleyip sınıfa şu soruyu yöneltir:
+
+        </p>
+
+
+        <div class="teacher-question">
+
+            Bir insanı gerçekten insan yapan şey sadece adı ve fotoğrafı mıdır?
+
+        </div>
+
+
+        <p>
+
+            Öğrencilerin kısa cevapları alındıktan sonra öğretmen
+            sınıfta sessiz bir atmosfer oluşturarak aşağıdaki senaryoyu
+            yavaş ve vurgulu biçimde okur.
+
+        </p>
+
+
+        <div class="scenario">
+
+            Yarın sabah uyandığını düşün. Seninle ilgili bütün kayıtlar
+            silinmiş. Kimlik kartın yok, doğum belgen yok, adını kanıtlayan
+            hiçbir belge bulunmuyor. Aile fotoğrafların kaybolmuş.
+            Annen, baban ve geçmişine ait hiçbir kayıt kalmamış.
+            Dedenin ve ninenin mezarları bile yok olmuş.
+            Nerede doğduğunu bilmiyorsun. Çocukluğunu hatırlatan
+            hiçbir eşya kalmamış. Telefonundaki tüm geçmiş silinmiş
+            ve artık kimse senin kim olduğunu kanıtlayamıyor.
+
+        </div>
+
+
+        <div class="instruction">
+
+            <div class="instruction-icon">
+                ⏱️
+            </div>
+
+            <div class="instruction-text">
+
+                <strong>Düşünme süresi:</strong>
+                Senaryo tamamlandıktan sonra öğrencilerden yaklaşık
+                <strong>2 dakika</strong> boyunca sessizce düşünmeleri istenir.
+                Bu süre boyunca konuşulmaz. Amaç öğrencilerin durumu
+                zihinsel ve duygusal olarak deneyimlemeleridir.
+
+            </div>
+
+        </div>
+
+
+        <div class="insight">
+
+            <div class="insight-icon">
+                🧠
+            </div>
+
+            <div class="insight-text">
+
+                Bu aşamada öğretmen herhangi bir açıklama yapmaz.
+                Öğrencilerin senaryoyu kendi deneyimleri ve duyguları
+                üzerinden zihinsel olarak canlandırmaları beklenir.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</article>
+
+
+
+<!-- =====================================================
+     2. BÖLÜM
+===================================================== -->
+
+<article class="activity">
+
+    <div class="activity-header">
+
+        <div class="activity-number">
+            02
+        </div>
+
+
+        <div>
+
+            <h3 class="activity-title">
+                Duyguları Görünür Kılma ve Kimlik Üzerine Düşünme
+            </h3>
+
+            <div class="activity-subtitle">
+                Öğrencilerin duygularını ifade etmesi ve geçmiş-kimlik ilişkisini sorgulaması
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="activity-body">
+
+        <div class="step-label">
+            📝 B • DUYGULARI GÖRÜNÜR KILMA
+        </div>
+
+
+        <p>
+
+            Düşünme sürecinin ardından her öğrenciye bir post-it dağıtılır
+            ve öğrencilerden senaryoda yaşayacakları duyguyu tek kelimeyle
+            ifade etmeleri istenir.
+
+        </p>
+
+
+        <div class="postit-box">
+
+            <div class="postit-icon">
+                🟨
+            </div>
+
+            <div class="postit-text">
+
+                Bu durumda hissedeceğin duyguyu tek kelimeyle yaz.
+
+            </div>
+
+        </div>
+
+
+        <p>
+
+            Öğrenciler yazdıkları ifadeleri tahtaya yapıştırırlar.
+            Genellikle boşluk, yalnızlık, korku, belirsizlik, öfke,
+            kaybolmuşluk ve unutulmuşluk gibi kavramlar ortaya çıkabilir.
+
+        </p>
+
+
+        <div class="teacher-question">
+
+            Neden böyle hissederdiniz?
+
+        </div>
+
+
+        <div class="teacher-question">
+
+            Sizi rahatsız eden şey belgelerin kaybolması mı,
+            yoksa geçmişinizi kaybetmeniz mi?
+
+        </div>
+
+
+        <div class="teacher-question">
+
+            İnsan kendisini geçmiş olmadan tanıyabilir mi?
+
+        </div>
+
+
+        <p>
+
+            Öğretmen öğrencilerin cevaplarını dinlerken doğrudan
+            bir doğru cevap vermek yerine onların kendi düşüncelerini
+            gerekçelendirmelerini sağlar.
+
+        </p>
+
+
+        <div class="insight">
+
+            <div class="insight-icon">
+                💡
+            </div>
+
+            <div class="insight-text">
+
+                Öğrencilerin fark etmesi beklenen temel nokta;
+                insanın yalnızca bugünden değil, geçmişinden,
+                anılarından ve kendisine ait izlerden oluştuğudur.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</article>
+
+
+
+<!-- =====================================================
+     3. BÖLÜM
+===================================================== -->
+
+<article class="activity">
+
+    <div class="activity-header">
+
+        <div class="activity-number">
+            03
+        </div>
+
+
+        <div>
+
+            <h3 class="activity-title">
+                Bireysel Hafızadan Toplumsal Hafızaya Geçiş
+            </h3>
+
+            <div class="activity-subtitle">
+                Bireysel geçmiş ile toplumların ortak hafızası arasındaki ilişkiyi kurma
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="activity-body">
+
+        <div class="step-label">
+            🏛️ C • BİREYSEL HAFIZADAN TOPLUMSAL HAFIZAYA
+        </div>
+
+
+        <p>
+
+            Öğretmen bir süre sonra etkinliğin yönünü değiştirir
+            ve bireysel deneyimden toplumsal hafızaya geçiş yapar.
+
+        </p>
+
+
+        <div class="teacher-question">
+
+            Bir insan geçmişini kaybettiğinde kendini kaybeder.
+            Peki bir millet geçmişini kaybederse ne olur?
+
+        </div>
+
+
+        <p>
+
+            Öğrencilerden kısa yorumlar alınır. Bu aşamada tarihî
+            belgeler, fotoğraflar, anıtlar, mezarlar, yazılı kaynaklar,
+            kültürel miras ve ortak hafıza kavramları üzerinden konuşulur.
+
+        </p>
+
+
+        <div class="insight">
+
+            <div class="insight-icon">
+                📜
+            </div>
+
+            <div class="insight-text">
+
+                <strong>Tarihî belgeler:</strong>
+                Geçmiş hakkında bilgi verir ve geçmişin izlerinin
+                korunmasını sağlar.
+
+                <br><br>
+
+                <strong>Fotoğraflar ve anılar:</strong>
+                İnsanların ve toplumların geçmişle bağ kurmasına yardımcı olur.
+
+                <br><br>
+
+                <strong>Anıtlar ve mezarlar:</strong>
+                Geçmişte yaşamış insanların ve yaşanmış olayların
+                hatırlanmasını sağlar.
+
+                <br><br>
+
+                <strong>Kültürel miras:</strong>
+                Toplumların geçmişten geleceğe taşıdığı ortak değerleri
+                ve izleri yaşatır.
+
+            </div>
+
+        </div>
+
+
+        <p>
+
+            Öğretmen ardından bireysel hafıza ile toplumsal hafıza
+            arasındaki bağlantıyı kurar.
+
+        </p>
+
+
+        <div class="closing-sentence">
+
+            İnsanlar nasıl anılarıyla kendilerini tanıyorsa,
+            milletler de tarihleri sayesinde kim olduklarını hatırlar.
+
+        </div>
+
+
+        <p>
+
+            Böylece öğrencilerin tarih öğrenmenin yalnızca geçmişte
+            ne olduğunu bilmek olmadığını; bireysel ve toplumsal
+            kimliği korumak, ortak hafızayı yaşatmak ve geleceği
+            anlamlandırmak açısından da önemli olduğunu fark etmeleri
+            sağlanır.
+
+        </p>
+
+    </div>
+
+</article>
+
+
+
+<!-- =====================================================
+     4. BÖLÜM
+===================================================== -->
+
+<article class="activity">
+
+    <div class="activity-header">
+
+        <div class="activity-number">
+            04
+        </div>
+
+
+        <div>
+
+            <h3 class="activity-title">
+                Kapanış ve Değerlendirme
+            </h3>
+
+            <div class="activity-subtitle">
+                Tarih öğrenmenin birey ve toplum açısından önemini ifade etme
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="activity-body">
+
+        <div class="step-label">
+            ✍️ D • KAPANIŞ VE DEĞERLENDİRME
+        </div>
+
+
+        <p>
+
+            Etkinlik sonunda öğrencilerden aşağıdaki cümleyi
+            kendi düşünceleri doğrultusunda tamamlamaları istenir.
+
+        </p>
+
+
+        <div class="teacher-question">
+
+            Geçmiş önemli çünkü …………………………
+
+        </div>
+
+
+        <p>
+
+            Öğrencilerin verdikleri cevaplar dinlenir.
+            Cevapların yalnızca bilgi içermesi değil, tarih ile
+            bireysel ve toplumsal kimlik arasındaki ilişkinin
+            öğrencinin kendi ifadeleriyle ortaya konulması önemlidir.
+
+        </p>
+
+
+        <div class="insight">
+
+            <div class="insight-icon">
+                🎯
+            </div>
+
+            <div class="insight-text">
+
+                <strong>Değerlendirme odağı:</strong>
+                Öğrencinin tarih öğrenmenin bireye ve topluma
+                sağladığı faydaları kendi düşüncesiyle
+                ifade edebilmesi.
+
+            </div>
+
+        </div>
+
+
+        <p>
+
+            Öğretmen dersi aşağıdaki vurgu ile tamamlar:
+
+        </p>
+
+
+        <div class="scenario">
+
+            Bir insan hafızasını kaybettiğinde yönünü kaybedebilir.
+            Toplumlar da tarihlerini kaybettiklerinde ortak kimliklerini
+            ve geçmişle bağlarını zayıflatırlar. Tarih, yalnızca geçmişi
+            değil; kim olduğumuzu anlamanın yollarından biridir.
+
+        </div>
+
+
+        <div class="insight">
+
+            <div class="insight-icon">
+                🧭
+            </div>
+
+            <div class="insight-text">
+
+                Etkinliğin sonunda öğrencilerin tarih öğrenmenin
+                bireysel hafızayı, toplumsal hafızayı, ortak kimliği
+                ve geçmiş ile gelecek arasındaki bağı anlamlandırmadaki
+                rolünü fark etmeleri hedeflenir.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</article>
+
+
+
+<!-- =====================================================
+     GÖRÜŞ BİLDİR
+===================================================== -->
+
+<section class="feedback-area">
+
+    <div>
+
+        <h3>
+            Etkinlik hakkında görüşünüz var mı?
+        </h3>
+
+        <p>
+
+            Etkinliği geliştirmek, öneride bulunmak veya
+            geri bildirim paylaşmak için iletişime geçebilirsiniz.
+
+        </p>
+
+    </div>
+
+
+    <a
+        href="mailto:oguzgk37@gmail.com?subject=Seni Sen Yapan Değerler Silinseydi Etkinliği Hakkında Görüş"
+        class="feedback-btn">
+
+        ✉️ Görüş Bildir
+
+    </a>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="teacher-name">
+
+        Tarih Öğretmeni:
+        <span>Oğuz GÖK</span>
+
+    </div>
+
+
+    <div class="footer-small">
+
+        Tarih Etkinlik Kılavuzu • Seni Sen Yapan Değerler Silinseydi
+
+    </div>
+
+</footer>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     GÖRSEL BÜYÜTME MODALI
+===================================================== -->
+
+<div
+    class="image-modal"
+    id="imageModal"
+    onclick="closeModal(event)">
+
+
+    <div class="modal-content">
+
+
+        <div class="modal-controls">
+
+            <button
+                class="modal-btn"
+                onclick="zoomOut(event)"
+                title="Uzaklaştır">
+
+                −
+
+            </button>
+
+
+            <button
+                class="modal-btn"
+                onclick="resetZoom(event)"
+                title="Sıfırla">
+
+                ⟳
+
+            </button>
+
+
+            <button
+                class="modal-btn"
+                onclick="zoomIn(event)"
+                title="Yakınlaştır">
+
+                +
+
+            </button>
+
+
+            <button
+                class="modal-btn"
+                onclick="closeImageModal(event)"
+                title="Kapat">
+
+                ✕
+
+            </button>
+
+        </div>
+
+
+        <img
+            id="modalImage"
+            src=""
+            alt="Büyük kapak görseli">
+
+
+        <div
+            class="zoom-info"
+            id="zoomInfo">
+
+            Yakınlaştırma: %100
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   KAPAK GÖRSELİ YOKSA
+===================================================== */
+
+function showPlaceholder() {
+
+    const image =
+        document.getElementById("coverImage");
+
+    const placeholder =
+        document.getElementById("coverPlaceholder");
+
+    image.style.display =
+        "none";
+
+    placeholder.style.display =
+        "flex";
+}
+
+
+
+/* =====================================================
+   AÇILIR / KAPANIR BÖLÜMLER
+===================================================== */
+
+const activities =
+    document.querySelectorAll(".activity");
+
+
+activities.forEach(function(activity) {
+
+    const header =
+        activity.querySelector(".activity-header");
+
+
+    header.addEventListener("click", function() {
+
+        activity.classList.toggle("open");
+
+    });
+
+});
+
+
+
+/* =====================================================
+   GÖRSEL MODAL
+===================================================== */
+
+const modal =
+    document.getElementById("imageModal");
+
+
+const modalImage =
+    document.getElementById("modalImage");
+
+
+const zoomInfo =
+    document.getElementById("zoomInfo");
+
+
+let zoomLevel = 1;
+
+
+
+function openImageModal() {
+
+    const coverImage =
+        document.getElementById("coverImage");
+
+
+    if (
+        coverImage.style.display === "none"
+    ) {
+
+        return;
+
+    }
+
+
+    modalImage.src =
+        coverImage.src;
+
+
+    zoomLevel =
+        1;
+
+
+    updateZoom();
+
+
+    modal.classList.add("active");
+
+
+    document.body.style.overflow =
+        "hidden";
+}
+
+
+
+function closeImageModal(event) {
+
+    if (event) {
+
+        event.stopPropagation();
+
+    }
+
+
+    modal.classList.remove("active");
+
+
+    document.body.style.overflow =
+        "";
+}
+
+
+
+function closeModal(event) {
+
+    if (
+        event.target === modal
+    ) {
+
+        closeImageModal();
+
+    }
+
+}
+
+
+
+/* =====================================================
+   ZOOM
+===================================================== */
+
+function zoomIn(event) {
+
+    if (event) {
+
+        event.stopPropagation();
+
+    }
+
+
+    zoomLevel +=
+        0.25;
+
+
+    if (zoomLevel > 4) {
+
+        zoomLevel =
+            4;
+
+    }
+
+
+    updateZoom();
+}
+
+
+
+function zoomOut(event) {
+
+    if (event) {
+
+        event.stopPropagation();
+
+    }
+
+
+    zoomLevel -=
+        0.25;
+
+
+    if (zoomLevel < 0.5) {
+
+        zoomLevel =
+            0.5;
+
+    }
+
+
+    updateZoom();
+}
+
+
+
+function resetZoom(event) {
+
+    if (event) {
+
+        event.stopPropagation();
+
+    }
+
+
+    zoomLevel =
+        1;
+
+
+    updateZoom();
+}
+
+
+
+function updateZoom() {
+
+    modalImage.style.transform =
+        `scale(${zoomLevel})`;
+
+
+    zoomInfo.textContent =
+        `Yakınlaştırma: ${Math.round(zoomLevel * 100)}%`;
+
+}
+
+
+
+/* =====================================================
+   KLAVYE KONTROLLERİ
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            !modal.classList.contains("active")
+        ) {
+
+            return;
+
+        }
+
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeImageModal();
+
+        }
+
+
+        if (
+            event.key === "+"
+        ) {
+
+            zoomIn();
+
+        }
+
+
+        if (
+            event.key === "-"
+        ) {
+
+            zoomOut();
+
+        }
+
+
+        if (
+            event.key === "0"
+        ) {
+
+            resetZoom();
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   MOUSE TEKERLEĞİ İLE ZOOM
+===================================================== */
+
+modalImage.addEventListener(
+    "wheel",
+    function(event) {
+
+        event.preventDefault();
+
+
+        if (
+            event.deltaY < 0
+        ) {
+
+            zoomLevel +=
+                0.15;
+
+        }
+
+        else {
+
+            zoomLevel -=
+                0.15;
+
+        }
+
+
+        if (zoomLevel > 4) {
+
+            zoomLevel =
+                4;
+
+        }
+
+
+        if (zoomLevel < 0.5) {
+
+            zoomLevel =
+                0.5;
+
+        }
+
+
+        updateZoom();
+
+    }
+);
+
+/* =====================================================
+   FOTOĞRAFI SÜRÜKLEME / PAN SİSTEMİ
+===================================================== */
+
+let isDragging = false;
+
+let startX = 0;
+let startY = 0;
+
+let translateX = 0;
+let translateY = 0;
+
+
+/* =====================================================
+   ZOOM GÜNCELLEME
+===================================================== */
+
+function updateZoom() {
+
+    modalImage.style.transform =
+        `translate(${translateX}px, ${translateY}px) scale(${zoomLevel})`;
+
+    zoomInfo.textContent =
+        `Yakınlaştırma: ${Math.round(zoomLevel * 100)}%`;
+}
+
+
+/* =====================================================
+   FOTOĞRAFI SÜRÜKLEME
+===================================================== */
+
+modalImage.addEventListener(
+    "mousedown",
+    function(event) {
+
+        event.preventDefault();
+
+        isDragging = true;
+
+        startX =
+            event.clientX - translateX;
+
+        startY =
+            event.clientY - translateY;
+
+        modalImage.classList.add("dragging");
+
+    }
+);
+
+
+document.addEventListener(
+    "mousemove",
+    function(event) {
+
+        if (!isDragging) {
+            return;
+        }
+
+        translateX =
+            event.clientX - startX;
+
+        translateY =
+            event.clientY - startY;
+
+        updateZoom();
+
+    }
+);
+
+
+document.addEventListener(
+    "mouseup",
+    function() {
+
+        isDragging = false;
+
+        modalImage.classList.remove("dragging");
+
+    }
+);
+
+
+/* =====================================================
+   MOBİL / DOKUNMATİK SÜRÜKLEME
+===================================================== */
+
+modalImage.addEventListener(
+    "touchstart",
+    function(event) {
+
+        if (event.touches.length !== 1) {
+            return;
+        }
+
+        isDragging = true;
+
+        startX =
+            event.touches[0].clientX - translateX;
+
+        startY =
+            event.touches[0].clientY - translateY;
+
+        modalImage.classList.add("dragging");
+
+    },
+    { passive: false }
+);
+
+
+modalImage.addEventListener(
+    "touchmove",
+    function(event) {
+
+        if (!isDragging || event.touches.length !== 1) {
+            return;
+        }
+
+        event.preventDefault();
+
+        translateX =
+            event.touches[0].clientX - startX;
+
+        translateY =
+            event.touches[0].clientY - startY;
+
+        updateZoom();
+
+    },
+    { passive: false }
+);
+
+
+modalImage.addEventListener(
+    "touchend",
+    function() {
+
+        isDragging = false;
+
+        modalImage.classList.remove("dragging");
+
+    }
+);
+
+
+/* =====================================================
+   MODAL AÇILDIĞINDA KONUMU SIFIRLA
+===================================================== */
+
+function openImageModal() {
+
+    const coverImage =
+        document.getElementById("coverImage");
+
+    if (
+        coverImage.style.display === "none"
+    ) {
+        return;
+    }
+
+    modalImage.src =
+        coverImage.src;
+
+    zoomLevel =
+        1;
+
+    translateX =
+        0;
+
+    translateY =
+        0;
+
+    updateZoom();
+
+    modal.classList.add("active");
+
+    document.body.style.overflow =
+        "hidden";
+}
+
+
+/* =====================================================
+   ZOOM SIFIRLANDIĞINDA KONUMU DA SIFIRLA
+===================================================== */
+
+function resetZoom(event) {
+
+    if (event) {
+        event.stopPropagation();
+    }
+
+    zoomLevel =
+        1;
+
+    translateX =
+        0;
+
+    translateY =
+        0;
+
+    updateZoom();
+}
+
+
+/* =====================================================
+   ETKİNLİK TANITIM SESİ
+   Dosya:
+   sesler/etkinlik-tanitimi.mp3
+===================================================== */
+
+const introAudio =
+    document.getElementById("introAudio");
+
+const heroAudioPlayer =
+    document.getElementById("heroAudioPlayer");
+
+const audioPlayBtn =
+    document.getElementById("audioPlayBtn");
+
+const audioProgress =
+    document.getElementById("audioProgress");
+
+const audioTime =
+    document.getElementById("audioTime");
+
+const audioStatus =
+    document.getElementById("audioStatus");
+
+const audioMuteBtn =
+    document.getElementById("audioMuteBtn");
+
+const audioError =
+    document.getElementById("audioError");
+
+
+function formatAudioTime(seconds) {
+
+    if (
+        !Number.isFinite(seconds) ||
+        seconds < 0
+    ) {
+        return "--:--";
+    }
+
+    const minutes =
+        Math.floor(seconds / 60);
+
+    const remainingSeconds =
+        Math.floor(seconds % 60)
+            .toString()
+            .padStart(2, "0");
+
+    return `${minutes}:${remainingSeconds}`;
+}
+
+
+function setAudioPlayIcon(isPlaying) {
+
+    if (isPlaying) {
+
+        audioPlayBtn.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="5" width="3.5" height="14" rx="1"></rect>
+                <rect x="13.5" y="5" width="3.5" height="14" rx="1"></rect>
+            </svg>
+        `;
+
+        audioPlayBtn.setAttribute(
+            "aria-label",
+            "Etkinlik tanıtım sesini duraklat"
+        );
+
+    }
+
+    else {
+
+        audioPlayBtn.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5l11 7-11 7z"></path>
+            </svg>
+        `;
+
+        audioPlayBtn.setAttribute(
+            "aria-label",
+            "Etkinlik tanıtım sesini oynat"
+        );
+
+    }
+
+}
+
+
+function updateAudioProgress() {
+
+    const duration =
+        introAudio.duration;
+
+    const current =
+        introAudio.currentTime;
+
+    const percentage =
+        Number.isFinite(duration) && duration > 0
+            ? (current / duration) * 100
+            : 0;
+
+    audioProgress.value =
+        percentage;
+
+    audioProgress.style.setProperty(
+        "--audio-progress",
+        `${percentage}%`
+    );
+
+    audioTime.textContent =
+        `${formatAudioTime(current)} / ${formatAudioTime(duration)}`;
+
+}
+
+
+audioPlayBtn.addEventListener(
+    "click",
+    async function() {
+
+        if (
+            heroAudioPlayer.classList.contains("has-error")
+        ) {
+            return;
+        }
+
+        try {
+
+            if (introAudio.paused) {
+
+                await introAudio.play();
+
+            }
+
+            else {
+
+                introAudio.pause();
+
+            }
+
+        }
+
+        catch (error) {
+
+            heroAudioPlayer.classList.add(
+                "has-error"
+            );
+
+            audioStatus.textContent =
+                "Ses dosyası yüklenemedi";
+
+        }
+
+    }
+);
+
+
+introAudio.addEventListener(
+    "play",
+    function() {
+
+        heroAudioPlayer.classList.add(
+            "is-playing"
+        );
+
+        setAudioPlayIcon(true);
+
+        audioStatus.textContent =
+            "Sesli tanıtım oynatılıyor";
+
+    }
+);
+
+
+introAudio.addEventListener(
+    "pause",
+    function() {
+
+        heroAudioPlayer.classList.remove(
+            "is-playing"
+        );
+
+        setAudioPlayIcon(false);
+
+        if (
+            introAudio.currentTime > 0 &&
+            !introAudio.ended
+        ) {
+
+            audioStatus.textContent =
+                "Sesli tanıtım duraklatıldı";
+
+        }
+
+    }
+);
+
+
+introAudio.addEventListener(
+    "ended",
+    function() {
+
+        heroAudioPlayer.classList.remove(
+            "is-playing"
+        );
+
+        setAudioPlayIcon(false);
+
+        introAudio.currentTime =
+            0;
+
+        updateAudioProgress();
+
+        audioStatus.textContent =
+            "Tanıtım tamamlandı • Yeniden dinleyebilirsin";
+
+    }
+);
+
+
+introAudio.addEventListener(
+    "loadedmetadata",
+    function() {
+
+        heroAudioPlayer.classList.remove(
+            "has-error"
+        );
+
+        updateAudioProgress();
+
+        audioStatus.textContent =
+            `Sesli tanıtım • ${formatAudioTime(introAudio.duration)}`;
+
+    }
+);
+
+
+introAudio.addEventListener(
+    "timeupdate",
+    updateAudioProgress
+);
+
+
+audioProgress.addEventListener(
+    "input",
+    function() {
+
+        const duration =
+            introAudio.duration;
+
+        if (
+            !Number.isFinite(duration) ||
+            duration <= 0
+        ) {
+            return;
+        }
+
+        introAudio.currentTime =
+            (Number(audioProgress.value) / 100) *
+            duration;
+
+        updateAudioProgress();
+
+    }
+);
+
+
+audioMuteBtn.addEventListener(
+    "click",
+    function() {
+
+        introAudio.muted =
+            !introAudio.muted;
+
+        if (introAudio.muted) {
+
+            audioMuteBtn.setAttribute(
+                "aria-label",
+                "Sesi aç"
+            );
+
+            audioMuteBtn.innerHTML = `
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 10v4h4l5 4V6l-5 4H5z"></path>
+                    <path d="M18 9l4 6"></path>
+                    <path d="M22 9l-4 6"></path>
+                </svg>
+            `;
+
+        }
+
+        else {
+
+            audioMuteBtn.setAttribute(
+                "aria-label",
+                "Sesi kapat"
+            );
+
+            audioMuteBtn.innerHTML = `
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 10v4h4l5 4V6l-5 4H5z"></path>
+                    <path d="M17 9c1 .8 1.5 1.8 1.5 3S18 14.2 17 15"></path>
+                    <path d="M19 6.5c2 1.5 3 3.3 3 5.5s-1 4-3 5.5"></path>
+                </svg>
+            `;
+
+        }
+
+    }
+);
+
+
+introAudio.addEventListener(
+    "error",
+    function() {
+
+        heroAudioPlayer.classList.add(
+            "has-error"
+        );
+
+        heroAudioPlayer.classList.remove(
+            "is-playing"
+        );
+
+        setAudioPlayIcon(false);
+
+        audioStatus.textContent =
+            "Ses dosyası henüz eklenmemiş";
+
+    }
+);
+
+
+
+
+/* =====================================================
+   GELİŞMİŞ SES KONTROLLERİ
+   10 SN GERİ / İLERİ • OYNATMA HIZI
+===================================================== */
+
+const audioBack10 =
+    document.getElementById("audioBack10");
+
+const audioForward10 =
+    document.getElementById("audioForward10");
+
+const audioSpeedButtons =
+    Array.from(
+        document.querySelectorAll(
+            ".audio-speed-btn"
+        )
+    );
+
+
+function clampAudioTime(value) {
+
+    const duration =
+        introAudio.duration;
+
+    if (
+        !Number.isFinite(duration) ||
+        duration <= 0
+    ) {
+
+        return Math.max(
+            0,
+            value
+        );
+
+    }
+
+    return Math.min(
+        duration,
+        Math.max(
+            0,
+            value
+        )
+    );
+
+}
+
+
+audioBack10.addEventListener(
+    "click",
+    function() {
+
+        introAudio.currentTime =
+            clampAudioTime(
+                introAudio.currentTime - 10
+            );
+
+        updateAudioProgress();
+
+        audioStatus.textContent =
+            "10 saniye geri alındı";
+
+    }
+);
+
+
+audioForward10.addEventListener(
+    "click",
+    function() {
+
+        introAudio.currentTime =
+            clampAudioTime(
+                introAudio.currentTime + 10
+            );
+
+        updateAudioProgress();
+
+        audioStatus.textContent =
+            "10 saniye ileri alındı";
+
+    }
+);
+
+
+audioSpeedButtons.forEach(
+    function(button) {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                const speed =
+                    Number(
+                        button.dataset.speed
+                    );
+
+                if (
+                    !Number.isFinite(speed) ||
+                    speed <= 0
+                ) {
+                    return;
+                }
+
+                introAudio.playbackRate =
+                    speed;
+
+                audioSpeedButtons.forEach(
+                    function(item) {
+
+                        const isActive =
+                            item === button;
+
+                        item.classList.toggle(
+                            "active",
+                            isActive
+                        );
+
+                        item.setAttribute(
+                            "aria-pressed",
+                            isActive
+                                ? "true"
+                                : "false"
+                        );
+
+                    }
+                );
+
+                audioStatus.textContent =
+                    speed === 1
+                        ? "Normal oynatma hızı"
+                        : `Oynatma hızı ${speed}x`;
+
+            }
+        );
+
+    }
+);
+
+
+
+</script>
+
+
+</body>
+
+</html>
